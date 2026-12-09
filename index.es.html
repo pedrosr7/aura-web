@@ -2,18 +2,18 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura: El WOD de hoy — el WOD de tu box en tu móvil, en segundos</title>
-  <meta name="description" content="Aura es el compañero de entreno del atleta funcional. Importa el WOD de tu box de una foto, regístralo en segundos y sigue tu progreso: PRs, tonelaje e insights. Para CrossFit y HYROX. En iOS y Android." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aura: programa para tus atletas y prepara tu competición</title>
+  <meta name="description" content="Aura es la app del coach y del atleta funcional. Programas la semana en el ordenador, a cada atleta le llega al móvil con sus kilos y ves cómo le fue. Y si preparas una competición de HYROX o CrossFit, Aura te hace el plan por fases. En iOS y Android." />
 
   <link rel="canonical" href="https://aura.pampaiter.com/index.es.html" />
   <link rel="alternate" hreflang="en" href="https://aura.pampaiter.com/" />
   <link rel="alternate" hreflang="es" href="https://aura.pampaiter.com/index.es.html" />
   <link rel="alternate" hreflang="x-default" href="https://aura.pampaiter.com/" />
-  <meta name="theme-color" content="#0E0E0E" />
+  <meta name="theme-color" content="#0A0A0B" />
 
-  <meta property="og:title" content="Aura: El WOD de hoy" />
-  <meta property="og:description" content="Importa el WOD de tu box de una foto, entrena y registra tu progreso. Para CrossFit y HYROX." />
+  <meta property="og:title" content="Aura: tu planificación, en el móvil de cada atleta" />
+  <meta property="og:description" content="Programa la semana, les llega sola y ves cómo cayó. Y un plan IA hasta tu competición. CrossFit y HYROX." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aura.pampaiter.com/index.es.html" />
   <meta property="og:site_name" content="Aura" />
@@ -23,112 +23,551 @@
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Aura: El WOD de hoy" />
-  <meta name="twitter:description" content="Importa el WOD de tu box de una foto, entrena y registra tu progreso. CrossFit y HYROX." />
+  <meta name="twitter:title" content="Aura: tu planificación, en el móvil de cada atleta" />
+  <meta name="twitter:description" content="Programa la semana, les llega sola y ves cómo cayó. Y un plan IA hasta tu competición." />
   <meta name="twitter:image" content="https://aura.pampaiter.com/assets/aura_icon.png" />
   <link rel="icon" type="image/png" href="assets/aura_icon.png" />
   <link rel="apple-touch-icon" href="assets/aura_icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Apple devices use the system font (SF Pro); Inter is the fallback everywhere else. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="bbfd7f0a-7fe1-4748-8c72-d5ef482467a9" data-domains="aura.pampaiter.com" data-do-not-track="true"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bg:'#0E0E0E', surface:'#1A1A1A', surface2:'#242424', border:'#2A2A2A',
-            primary:'#CCFF00', secondary:'#00E0FF', ink:'#ECECEC', ink2:'#9A9A9A',
-            ink3:'#7C7C7C', success:'#00FF66',
-          },
-          fontFamily: {
-            sans: ['Inter','system-ui','sans-serif'],
-            mono: ['"JetBrains Mono"','ui-monospace','monospace'],
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
-    :root { color-scheme: dark; --mx: 50%; --my: 50%; }
-    html { scroll-behavior: smooth; }
-    body { background:#0E0E0E; }
+  :root {
+    --bg:#0A0A0B; --bg2:#141416; --ink:#F5F5F7; --ink2:#A1A1A6; --ink3:#6E6E73;
+    --line:rgba(255,255,255,.08); --lime:#CCFF00; --chalk:#ECECE4;
+    --text:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    --display:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono:"JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    --ease:cubic-bezier(.22, 1, .36, 1);
+    /* spring with a small overshoot, for hover lifts */
+    --spring:linear(0, .006, .025 2.8%, .101 6.1%, .539 18.9%, .721 25.3%, .849 31.5%, .937 38.1%, .968 41.8%, .991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+    color-scheme:dark;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  html { overflow-x:clip; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--text); font-size:17px; line-height:1.5; letter-spacing:-.011em; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  ::selection { background:var(--lime); color:#0A0A0B; }
+  :focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+  .wrap { max-width:1240px; margin:0 auto; padding-left:max(20px, env(safe-area-inset-left)); padding-right:max(20px, env(safe-area-inset-right)); }
+  .display { font-family:var(--display); font-weight:700; line-height:1.02; letter-spacing:-.035em; margin:0; text-wrap:balance; }
+  .label { font-size:13px; font-weight:600; letter-spacing:.02em; color:var(--ink2); }
+  .lime { color:var(--lime); }
 
-    .label { font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.22em; font-weight:600; }
+  /* ---------- glass, the way apple.com does it ----------
+     Only on things that float over photos. A fairly opaque dark tint, a 20px blur
+     and a hairline ring. No rims, sheens or glows. Content cards are solid. */
+  .glass {
+    background:rgba(30,30,32,.72);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+    border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .glass-lg { background:rgba(28,28,30,.66); }
+  .solid { background:#1C1C1E; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
 
-    .grain::after {
-      content:""; position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.035;
-      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
+  /* ---------- nav ---------- */
+  nav { position:fixed; top:max(12px, env(safe-area-inset-top)); left:0; right:0; z-index:50; padding:0 max(12px, env(safe-area-inset-left)); animation:drop .9s var(--ease) both .1s; }
+  nav .bar { max-width:1100px; margin:0 auto; height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 8px 0 20px; border-radius:18px; transition:height .5s var(--ease), background .4s; }
+  nav.scrolled .bar { height:54px; background:rgba(22,22,24,.82); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.18em; font-size:14px; }
+  .brand img { width:26px; height:26px; }
+  .links { display:flex; gap:4px; font-size:14px; color:var(--ink2); }
+  .links a { padding:8px 14px; border-radius:999px; transition:color .2s, background .2s; }
+  .links a:hover { color:var(--ink); background:rgba(255,255,255,.08); }
+  .nav-right { display:flex; align-items:center; gap:14px; }
+  .lang { font-size:13px; font-weight:600; color:var(--ink3); }
+  .lang a { color:var(--ink2); }
+  .lang a:hover { color:var(--ink); }
 
-    .grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size:64px 64px;
-      -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-              mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-    }
-    .glow { filter:blur(90px); }
+  /* ---------- buttons ---------- */
+  .btn { position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; gap:10px; height:46px; padding:0 22px; border-radius:999px; font-weight:600; font-size:15px; overflow:hidden; transition:transform .6s var(--spring), box-shadow .3s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:scale(.96); transition-duration:.12s; }
+  .btn-lime { color:#0A0A0B; background:var(--lime); border:0; }
+  .btn-lime:hover { background:#D9FF3D; }
+  .btn .arrow { display:inline-grid; place-items:center; width:22px; height:22px; transition:transform .5s var(--spring); }
+  .btn:hover .arrow { transform:translateX(4px); }
+  .btn-line { box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); }
+  .btn-line:hover { background:rgba(255,255,255,.08); }
+  nav .btn { height:44px; padding:0 18px; font-size:14px; }
 
-    #progress { position:fixed; top:0; left:0; height:2px; width:0; z-index:70; background:#CCFF00; box-shadow:0 0 12px #CCFF00; }
+  .stores { display:flex; gap:12px; flex-wrap:wrap; }
+  .store { display:flex; align-items:center; gap:12px; height:58px; padding:0 22px 0 18px; border-radius:18px; transition:transform .6s var(--spring), border-color .3s; }
+  .store:hover { transform:translateY(-3px); border-color:rgba(255,255,255,.3); }
+  .store:active { transform:scale(.97); transition-duration:.12s; }
+  .store svg { flex:none; }
+  .store small { display:block; font-size:11px; color:var(--ink2); line-height:1.1; }
+  .store b { font-size:16px; font-weight:600; }
 
-    .btn-primary { background:#CCFF00; color:#0E0E0E; transition:transform .2s, box-shadow .25s, background .2s; }
-    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 12px 40px -8px rgba(204,255,0,.45); background:#d6ff26; }
-    .btn-primary:active { transform:translateY(0) scale(.98); }
-    .btn-ghost { border:1px solid #2A2A2A; color:#ECECEC; transition:border-color .2s, background .2s, transform .2s; }
-    .btn-ghost:hover { border-color:#4a4a4a; background:#161616; transform:translateY(-2px); }
+  /* ---------- phone frame ---------- */
+  .phone { border-radius:46px; background:#050505; padding:7px; border:1px solid rgba(255,255,255,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 50px 90px -40px #000; }
+  .phone img { border-radius:39px; width:100%; }
 
-    .phone { position:relative; border-radius:42px; background:#050505; padding:8px; border:1px solid #2A2A2A;
-      box-shadow:0 2px 0 rgba(255,255,255,.04) inset, 0 40px 80px -24px rgba(0,0,0,.9); }
-    .phone img { display:block; width:100%; border-radius:34px; }
+  /* ---------- hero ---------- */
+  .hero { position:relative; min-height:min(100svh, 920px); display:flex; align-items:flex-end; overflow:hidden; }
+  .hero-photo { position:absolute; inset:-6% 0; background:url('assets/photos/hero.jpg') center 35%/cover; filter:grayscale(1) contrast(1.15) brightness(.55); animation:settle 2.6s var(--ease) both; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,11,.5) 0%, rgba(10,10,11,0) 30%, rgba(10,10,11,.25) 60%, #0A0A0B 100%); }
+  .hero .wrap { position:relative; z-index:2; width:100%; display:grid; grid-template-columns:1fr 300px; gap:56px; align-items:end; padding-top:120px; padding-bottom:120px; }
+  .hero h1 { font-size:clamp(60px, 9.6vw, 150px); font-weight:800; line-height:.94; letter-spacing:-.045em; }
+  .hero h1 > span { display:block; animation:rise 1s var(--ease) both; }
+  .hero h1 > span:nth-child(1) { animation-delay:.15s; }
+  .hero h1 > span:nth-child(2) { animation-delay:.27s; }
+  .hero h1 .lime { background:linear-gradient(100deg, #CCFF00 35%, #F6FFC2 50%, #CCFF00 65%) 0 0/250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 2.4s var(--ease) both .9s; }
+  .hero-foot { display:grid; grid-template-columns:minmax(0, 440px) auto; gap:40px; align-items:end; margin-top:36px; animation:rise 1s var(--ease) both .45s; }
+  .hero-foot > p { margin:0; color:var(--ink2); font-size:19px; line-height:1.45; }
+  .free { margin:12px 0 0 4px; font-size:13px; color:var(--ink3); }
+  .hero .phone { max-width:290px; justify-self:end; box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 50px 120px -40px rgba(204,255,0,.35), 0 40px 80px -30px #000; animation:phoneIn 1.3s var(--ease) both .55s; }
 
-    .tile { position:relative; background:linear-gradient(180deg,#181818,#141414); border:1px solid #232323;
-      border-radius:22px; overflow:hidden; transition:border-color .3s, transform .3s; }
-    .tile:hover { border-color:#3a3a3a; transform:translateY(-3px); }
-    .tile::before {
-      content:""; position:absolute; inset:0; border-radius:22px; opacity:0; transition:opacity .35s; pointer-events:none;
-      background:radial-gradient(420px circle at var(--mx) var(--my), rgba(204,255,0,.14), transparent 45%);
-    }
-    [data-spotlight]:hover .tile::before { opacity:1; }
+  /* ---------- facts (glass strip over the hero) ---------- */
+  .facts { position:relative; z-index:3; margin-top:-64px; }
+  .facts .strip { display:grid; grid-template-columns:repeat(4, 1fr); border-radius:28px; animation:rise 1s var(--ease) both .7s; }
+  .facts .strip > div { padding:26px 28px; border-right:1px solid var(--line); }
+  .facts .strip > div:last-child { border-right:0; }
+  .facts b { display:block; font-family:var(--display); font-weight:700; font-size:30px; letter-spacing:-.03em; line-height:1.1; }
+  .facts span { color:var(--ink2); font-size:15px; }
 
-    .icon-chip { background:rgba(204,255,0,.08); border:1px solid rgba(204,255,0,.22); color:#CCFF00; }
-    .icon-chip-cy { background:rgba(0,224,255,.08); border:1px solid rgba(0,224,255,.22); color:#00E0FF; }
-    .pill { border:1px solid #2A2A2A; background:#161616; color:#C9C9C9; border-radius:999px; }
+  /* ---------- sections ---------- */
+  section { position:relative; }
+  .sec { padding:150px 0; }
+  .sec h2 { font-size:clamp(46px, 6.2vw, 92px); }
+  .lede { font-size:21px; line-height:1.45; color:var(--ink2); max-width:540px; margin:28px 0 0; }
+  .note { font-size:16px; color:var(--ink3); max-width:540px; margin:18px 0 0; }
+  .note strong { color:var(--ink); font-weight:600; }
 
-    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
-    .reveal.in { opacity:1; transform:none; }
-    .clip { clip-path:inset(0 0 100% 0); transform:translateY(8px); opacity:.001; transition:clip-path .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1), opacity .5s; }
-    .clip.in { clip-path:inset(0 0 -10% 0); transform:none; opacity:1; }
+  /* import: board -> phone */
+  .import { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .board-to-app { display:grid; grid-template-columns:1fr 64px 260px; align-items:center; }
+  .board { background:var(--chalk); color:#1b1b1b; padding:30px 28px; border-radius:6px; font-family:var(--mono); rotate:-3deg; box-shadow:0 40px 70px -30px #000, inset 0 0 40px rgba(0,0,0,.06); }
+  .board .d { font-size:11px; color:#777; letter-spacing:.1em; }
+  .board .t { font-family:var(--display); font-weight:800; font-size:34px; letter-spacing:-.03em; line-height:1; margin:8px 0 14px; }
+  .board .l { font-size:15px; line-height:1.75; }
+  .board .l s { color:#999; }
+  .board .cap { margin-top:14px; font-size:11px; color:#777; }
+  .flow { display:grid; place-items:center; color:var(--lime); font-size:26px; }
+  .flow span { animation:nudge 1.8s var(--ease) infinite; }
 
-    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
-    .floaty { animation:float 5s ease-in-out infinite; }
+  /* progress band */
+  .band { position:relative; min-height:700px; overflow:hidden; display:flex; align-items:center; }
+  .band-photo { position:absolute; inset:-14% 0; background:url('assets/photos/lift.jpg') center 60%/cover; filter:grayscale(1) contrast(1.1) brightness(.45); }
+  .band::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, #0A0A0B 0%, rgba(10,10,11,.8) 38%, rgba(10,10,11,.05) 78%), linear-gradient(180deg, #0A0A0B 0%, transparent 18%, transparent 82%, #0A0A0B 100%); }
+  .band .wrap { position:relative; z-index:2; width:100%; display:grid; grid-template-columns:1fr 400px; gap:60px; align-items:center; padding-top:130px; padding-bottom:130px; }
+  .band h2 { font-size:clamp(46px, 6.2vw, 92px); }
+  .pr { padding:30px; border-radius:30px; }
+  .pr .num { font-family:var(--display); font-weight:800; font-size:128px; line-height:.9; letter-spacing:-.05em; margin-top:10px; font-variant-numeric:tabular-nums; }
+  .pr .num small { font-size:32px; color:var(--ink2); letter-spacing:-.02em; font-weight:600; }
+  .pr .delta { display:inline-block; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(204,255,0,.14); color:var(--lime); font-weight:600; font-size:14px; }
+  .pr svg { margin-top:24px; width:100%; height:74px; overflow:visible; }
+  .pr .axis { display:flex; justify-content:space-between; font-size:12px; color:var(--ink3); }
+  .coachline { margin-top:22px; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,.07); }
+  .coachline p { margin:6px 0 0; font-size:17px; color:var(--ink); }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:32px; }
+  .tags span { padding:7px 14px; font-size:14px; font-weight:500; border-radius:999px; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
 
-    .marquee-track { display:flex; gap:3rem; white-space:nowrap; animation:scrollx 30s linear infinite; }
-    @keyframes scrollx { to { transform:translateX(-50%); } }
+  /* leaderboard */
+  .lb { display:grid; grid-template-columns:1fr 300px; gap:80px; align-items:start; }
+  .rows { margin-top:48px; display:grid; gap:8px; }
+  .row { display:grid; grid-template-columns:48px 1fr auto; align-items:center; padding:16px 22px; border-radius:18px; background:#1C1C1E; border:0; font-family:var(--display); font-weight:700; font-size:clamp(22px, 2.6vw, 34px); letter-spacing:-.025em; transition:background .3s, transform .6s var(--spring); }
+  .row:hover { background:#2C2C2E; transform:translateX(6px); }
+  .row .pos { font-size:14px; font-weight:600; color:var(--ink3); letter-spacing:0; font-variant-numeric:tabular-nums; }
+  .row .time { font-variant-numeric:tabular-nums; font-weight:600; }
+  .row.you { color:#0A0A0B; background:var(--lime); border-color:transparent; }
+  .row.you .pos { color:rgba(10,10,11,.55); }
+  .row .pr-tag { display:inline-block; font-family:var(--text); font-size:11px; font-weight:700; letter-spacing:.04em; background:rgba(204,255,0,.16); color:var(--lime); padding:3px 8px; border-radius:999px; margin-left:12px; vertical-align:middle; }
 
-    .tilt-wrap { perspective:1200px; }
-    .tilt { transition:transform .3s ease-out; transform-style:preserve-3d; will-change:transform; }
+  /* coaches */
+  .coach { display:grid; grid-template-columns:1fr 1fr; min-height:660px; }
+  .coach-photo { position:relative; overflow:hidden; }
+  .coach-photo .ph { position:absolute; inset:-12% 0; background:url('assets/photos/gym.jpg') center/cover; filter:grayscale(1) contrast(1.1) brightness(.6); }
+  .coach-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 60%, #0A0A0B 100%); }
+  .coach-body { padding:120px 64px; }
+  .coach-body h2 { font-size:clamp(42px, 4.6vw, 70px); margin-top:14px; }
+  .steps { margin:40px 0 0; padding:0; list-style:none; display:grid; gap:10px; counter-reset:s; }
+  .steps li { display:grid; grid-template-columns:36px 200px 1fr; gap:14px; align-items:center; padding:14px 18px; border-radius:18px; background:#1C1C1E; counter-increment:s; }
+  .steps li::before { content:counter(s); display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(204,255,0,.14); color:var(--lime); font-weight:700; font-size:14px; }
+  .steps b { font-weight:600; }
+  .steps span { color:var(--ink2); font-size:15px; }
+  .next { margin-top:32px; padding:16px 20px; border-radius:18px; color:var(--ink2); max-width:540px; font-size:16px; }
+  .next strong { color:var(--ink); font-weight:600; }
 
-    .caret { display:inline-block; width:.6ch; background:#00E0FF; margin-left:2px; animation:blink 1s steps(1) infinite; }
-    @keyframes blink { 50% { opacity:0; } }
+  /* showcase */
+  .show { display:grid; grid-template-columns:repeat(5, 1fr); gap:24px; margin-top:80px; align-items:end; perspective:1400px; }
+  .show figure { margin:0; transition:transform .7s var(--spring); }
+  .show figure:hover { transform:translateY(-14px); }
+  .show figcaption { margin-top:16px; text-align:center; font-size:14px; font-weight:500; color:var(--ink2); }
+  .show figure:nth-child(3) { margin-bottom:40px; }
 
-    .spark { stroke-dasharray:240; stroke-dashoffset:240; transition:stroke-dashoffset 1.4s ease .2s; }
-    .reveal.in .spark { stroke-dashoffset:0; }
+  /* pricing over a blurred photo, so the glass has something to bend */
+  .pricing { overflow:hidden; }
+  .pricing-photo { position:absolute; inset:-12% 0; background:url('assets/photos/box.jpg') center/cover; filter:grayscale(1) brightness(.35) contrast(1.1); }
+  .pricing::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, #0A0A0B 0%, rgba(10,10,11,.35) 30%, rgba(10,10,11,.35) 70%, #0A0A0B 100%); }
+  .pricing .wrap { position:relative; z-index:2; }
+  .plans { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-top:64px; }
+  .plan { padding:34px 30px 32px; border-radius:30px; display:flex; flex-direction:column; transition:transform .7s var(--spring); }
+  .plan:hover { transform:translateY(-6px); }
+  .plan.pro { box-shadow:inset 0 0 0 1.5px var(--lime); }
+  .plan .name { font-family:var(--display); font-weight:700; font-size:32px; letter-spacing:-.03em; line-height:1; }
+  .plan .story { color:var(--ink2); margin-top:8px; font-size:15px; }
+  .plan .price { font-family:var(--display); font-weight:700; font-size:58px; line-height:1; letter-spacing:-.045em; margin-top:28px; }
+  .plan .price small { font-size:18px; color:var(--ink2); letter-spacing:-.01em; font-weight:500; }
+  .plan .alt { font-size:13px; color:var(--ink3); margin-top:8px; min-height:20px; }
+  .plan ul { list-style:none; padding:0; margin:26px 0 30px; flex:1; }
+  .plan li { padding:9px 0 9px 28px; font-size:15px; position:relative; }
+  .plan li::before { content:""; position:absolute; left:0; top:13px; width:16px; height:16px; border-radius:50%; background:rgba(204,255,0,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CCFF00' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat; }
+  .plan .btn { width:100%; }
 
-    a:focus-visible, button:focus-visible, input:focus-visible { outline:2px solid #CCFF00; outline-offset:3px; border-radius:6px; }
+  /* final */
+  .final { padding:170px 0 130px; text-align:center; }
+  .final h2 { font-size:clamp(64px, 11vw, 180px); font-weight:800; letter-spacing:-.05em; line-height:.95; }
+  .final p { color:var(--ink2); font-size:19px; margin:24px 0 0; }
+  .final .stores { margin-top:40px; justify-content:center; }
+  footer { border-top:1px solid var(--line); padding:40px 0; color:var(--ink3); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+  footer .fl { display:flex; gap:22px; flex-wrap:wrap; }
+  footer a:hover { color:var(--ink); }
 
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior:auto; }
-      .reveal,.clip { opacity:1 !important; transform:none !important; clip-path:none !important; transition:none; }
-      .floaty,.marquee-track { animation:none; }
-      .spark { stroke-dashoffset:0; transition:none; }
-      #progress { display:none; }
-    }
+  /* ---------- motion ---------- */
+  @keyframes drop { from { opacity:0; translate:0 -24px; scale:.96; filter:blur(8px); } }
+  @keyframes rise { from { opacity:0; translate:0 48px; filter:blur(14px); } }
+  @keyframes settle { from { scale:1.14; filter:grayscale(1) contrast(1.15) brightness(.2); } }
+  @keyframes phoneIn { from { opacity:0; translate:0 120px; rotate:6deg; scale:.92; } }
+  @keyframes shine { from { background-position:100% 0; } to { background-position:0 0; } }
+  @keyframes nudge { 0%, 100% { translate:0 0; } 50% { translate:8px 0; } }
+
+  @supports (animation-timeline: view()) {
+    .rv { animation:rv linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+    @keyframes rv { from { opacity:0; translate:0 60px; scale:.97; filter:blur(8px); } }
+    .board { animation:boardIn linear both; animation-timeline:view(); animation-range:entry 10% cover 40%; }
+    @keyframes boardIn { from { opacity:0; rotate:-12deg; translate:-60px 40px; } }
+    .row { animation:rowIn linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+    @keyframes rowIn { from { opacity:0; translate:-40px 0; } }
+    .band-photo, .coach-photo .ph, .pricing-photo { animation:par linear both; animation-timeline:view(); animation-range:cover; }
+    @keyframes par { from { translate:0 -9%; } to { translate:0 9%; } }
+    .hero-photo { animation:settle 2.6s var(--ease) both, heroPar linear both; animation-timeline:auto, scroll(root); animation-range:normal, 0 100vh; }
+    @keyframes heroPar { to { translate:0 14%; } }
+    .pr svg { animation:draw linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; }
+    @keyframes draw { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+    .show figure { animation:fan linear both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+    .show figure:nth-child(1) { --r:-8deg; --x:80px; }
+    .show figure:nth-child(2) { --r:-4deg; --x:40px; }
+    .show figure:nth-child(4) { --r:4deg; --x:-40px; }
+    .show figure:nth-child(5) { --r:8deg; --x:-80px; }
+    @keyframes fan { from { opacity:0; translate:var(--x, 0) 120px; rotate:var(--r, 0deg); } }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background:#1C1C1E; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  }
+
+  /* ---------- small screens ---------- */
+  .hero .wrap > *, .import > *, .band .wrap > *, .lb > *, .board-to-app > *, .coach > * { min-width:0; }
+  @media (max-width: 900px) {
+    .links { display:none; }
+    nav .bar { padding:0 6px 0 16px; height:56px; }
+    nav .btn { height:42px; padding:0 16px; }
+    .hero { min-height:0; }
+    .hero .wrap { padding-top:120px; padding-bottom:110px; gap:44px; grid-template-columns:1fr; }
+    .hero h1 { font-size:clamp(52px, 16vw, 100px); }
+    .hero .phone { justify-self:center; max-width:250px; }
+    .hero-foot { grid-template-columns:1fr; gap:28px; }
+    .facts .strip { grid-template-columns:1fr 1fr; }
+    .facts .strip > div { padding:20px; border-right:0; }
+    .facts .strip > div:nth-child(odd) { border-right:1px solid var(--line); }
+    .facts .strip > div:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+    .facts b { font-size:24px; }
+    .import, .band .wrap, .lb, .coach { grid-template-columns:1fr; }
+    .board-to-app { grid-template-columns:1fr; gap:28px; }
+    .board-to-app .phone { max-width:240px; justify-self:center; }
+    .flow span { display:inline-block; rotate:90deg; }
+    .lb .phone { max-width:260px; justify-self:center; }
+    .pr .num { font-size:96px; }
+    .row { padding:14px 16px; grid-template-columns:36px 1fr auto; }
+    .coach-photo { min-height:340px; }
+    .coach-photo::after { background:linear-gradient(180deg, transparent 55%, #0A0A0B 100%); }
+    .coach-body { padding:56px 20px 96px; }
+    .coach-body h2 { font-size:clamp(36px, 10.5vw, 56px); }
+    .steps li { grid-template-columns:36px 1fr; }
+    .steps li span { grid-column:2; }
+    .show { grid-template-columns:1fr 1fr; }
+    .show figure:nth-child(n) { --x:0px; }
+    .show figure:nth-child(3) { margin-bottom:0; }
+    .plans { grid-template-columns:1fr; }
+    .sec { padding:100px 0; }
+  }
+
+  /* ---------- two doors (hero) ---------- */
+  .hero h1 { font-size:clamp(56px, 8.6vw, 132px); }
+  .hero-sub { margin:26px 0 0; color:var(--ink2); font-size:19px; line-height:1.45; max-width:560px; animation:rise 1s var(--ease) both .4s; }
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px; max-width:720px; animation:rise 1s var(--ease) both .55s; }
+  .door { display:flex; flex-direction:column; gap:4px; padding:20px 22px; border-radius:22px; transition:transform .6s var(--spring), background .3s; }
+  .door:hover { transform:translateY(-3px); }
+  .door:active { transform:scale(.98); transition-duration:.12s; }
+  .door .k { font-size:13px; font-weight:600; color:var(--lime); }
+  .door b { font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:-.025em; line-height:1.15; }
+  .door span { color:var(--ink2); font-size:15px; line-height:1.4; }
+  .door .go { margin-top:10px; font-weight:600; font-size:14px; color:var(--ink); }
+  .door.primary { background:var(--lime); color:#0A0A0B; }
+  .door.primary:hover { background:#D9FF3D; }
+  .door.primary .k, .door.primary span { color:rgba(10,10,11,.66); }
+  .door.primary .go { color:#0A0A0B; }
+
+  /* ---------- coach: from the computer ---------- */
+  .desk { position:relative; margin-top:72px; }
+  .screen { border-radius:18px; overflow:hidden; background:#111; box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 60px 120px -40px #000; }
+  .screen img { width:100%; height:auto; display:block; }
+  .desk .phone { position:absolute; right:-12px; bottom:-48px; width:230px; }
+  .feats { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:96px; }
+  .feat { padding:26px 26px 28px; border-radius:24px; }
+  .feat .k { font-size:13px; font-weight:600; color:var(--lime); }
+  .feat b { display:block; font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:-.025em; margin-top:8px; line-height:1.2; }
+  .feat p { margin:10px 0 0; color:var(--ink2); font-size:15px; }
+  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:32px; }
+  .cta-row small { color:var(--ink3); font-size:14px; }
+
+  /* ---------- competition card ---------- */
+  .comp { padding:30px; border-radius:30px; }
+  .comp .num { font-family:var(--display); font-weight:800; font-size:128px; line-height:.9; letter-spacing:-.05em; margin-top:10px; font-variant-numeric:tabular-nums; }
+  .comp .num small { font-size:28px; color:var(--ink2); letter-spacing:-.02em; font-weight:600; }
+  .phases { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:26px; }
+  .phases i { height:10px; border-radius:999px; background:rgba(255,255,255,.12); }
+  .phases i.on { background:var(--lime); }
+  .phase-names { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:8px; font-size:12px; color:var(--ink3); }
+  .phase-names span:first-child { color:var(--lime); font-weight:600; }
+  .weeks { margin-top:22px; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,.07); }
+  .weeks p { margin:6px 0 0; font-size:16px; color:var(--ink); }
+  .comp-note { margin-top:18px; font-size:15px; color:var(--ink2); }
+  .comp-note strong { color:var(--ink); font-weight:600; }
+
+  /* ---------- athlete ---------- */
+  .athlete { display:grid; grid-template-columns:1fr 400px; gap:80px; align-items:start; }
+  .rows.mini { margin-top:36px; }
+  .rows.mini .row { font-size:clamp(20px, 2.2vw, 28px); padding:13px 20px; }
+
+  /* ---------- pricing in two ---------- */
+  .price-group { margin-top:72px; }
+  .price-group h3 { font-family:var(--display); font-size:26px; font-weight:700; letter-spacing:-.025em; margin:0; }
+  .price-group > p { color:var(--ink2); margin:8px 0 0; font-size:16px; }
+  .plans.four { grid-template-columns:repeat(4, 1fr); margin-top:28px; }
+  .plans.four .plan { padding:28px 26px; }
+  .plans.four .price { font-size:46px; margin-top:20px; }
+  .plans.four .name { font-size:24px; }
+  .plan.rec { box-shadow:inset 0 0 0 1.5px var(--lime); }
+  .final .doors { margin:40px auto 0; text-align:left; }
+
+  @media (max-width: 1100px) { .plans.four { grid-template-columns:1fr 1fr; } }
+  @media (max-width: 900px) {
+    .hero h1 { font-size:clamp(48px, 14vw, 96px); }
+    .doors { grid-template-columns:1fr; }
+    .desk .phone { position:static; width:200px; margin:-60px auto 0; }
+    .feats { grid-template-columns:1fr; margin-top:56px; }
+    .athlete { grid-template-columns:1fr; gap:48px; }
+    .comp .num { font-size:96px; }
+    .plans.four { grid-template-columns:1fr; }
+  }
+
+  /* ---------- a week in the box: the story ---------- */
+  /* The strip opens the story, then sticks under the nav. Its box keeps one height so sticking never moves the page. */
+  .story { position:relative; }
+  .week { position:sticky; top:84px; z-index:40; height:104px; margin-top:56px; pointer-events:none; }
+  .week .strip { pointer-events:auto; display:grid; grid-template-columns:repeat(4, 1fr); border-radius:28px; overflow:hidden; transition:border-radius .5s var(--ease); }
+  .week a { position:relative; display:block; padding:22px 26px; border-right:1px solid var(--line); transition:background .3s, padding .5s var(--ease), opacity .4s; }
+  .week a:last-child { border-right:0; }
+  .week a:hover { background:rgba(255,255,255,.04); }
+  .week small { display:block; font-size:13px; font-weight:600; color:var(--lime); font-variant-numeric:tabular-nums; }
+  .week b { display:block; font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:-.025em; margin-top:4px; transition:font-size .5s var(--ease); }
+  .week i { display:block; font-style:normal; color:var(--ink3); font-size:14px; max-height:20px; overflow:hidden; transition:max-height .5s var(--ease), opacity .3s; }
+  .week a::after { content:""; position:absolute; left:18px; right:18px; bottom:0; height:2px; border-radius:2px; background:var(--lime); box-shadow:0 0 12px var(--lime); transform:scaleX(0); transition:transform .6s var(--spring); }
+  .week .strip { transition:border-radius .5s var(--ease), opacity .4s, translate .5s var(--ease); }
+  .week.leaving .strip { opacity:0; translate:0 -12px; pointer-events:none; }
+  .week b .sm { display:none; }
+  .week.stuck .strip { border-radius:18px; background:rgba(22,22,24,.86); }
+  .week.stuck a { padding:10px 20px 12px; opacity:.55; }
+  .week.stuck a.on, .week.stuck a:hover { opacity:1; }
+  .week.stuck a.on::after { transform:scaleX(1); }
+  .week.stuck b { font-size:16px; margin-top:1px; }
+  .week.stuck i { max-height:0; opacity:0; }
+  .when { display:inline-flex; align-items:center; gap:10px; padding:7px 14px; border-radius:999px; background:rgba(204,255,0,.12); color:var(--lime); font-weight:600; font-size:14px; font-variant-numeric:tabular-nums; }
+  .when span { color:var(--ink2); font-weight:500; }
+  .chap { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .chap h2 { margin-top:18px; }
+  .chap .lede { max-width:500px; }
+  .chap .visual { position:relative; min-width:0; }
+  .link { display:inline-block; margin-top:22px; font-weight:600; color:var(--lime); }
+  .link:hover { text-decoration:underline; text-underline-offset:4px; }
+
+  /* 1 · the coach writes; Aura builds the blocks */
+  .compose { display:grid; grid-template-columns:1fr 48px 1.1fr; align-items:center; }
+  .compose .board { padding:26px 24px; }
+  .compose .board .l { font-size:14px; line-height:1.8; }
+  .session { padding:22px; border-radius:26px; }
+  .session .label { margin-bottom:12px; }
+  .blk { display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:center; padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.06); }
+  .blk + .blk { margin-top:8px; }
+  .blk i { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(204,255,0,.14); color:var(--lime); font-style:normal; font-weight:700; font-size:14px; }
+  .blk b { display:block; font-size:15px; font-weight:600; }
+  .blk span { display:block; font-size:13px; color:var(--ink2); }
+  .session .pub { margin-top:14px; display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink3); }
+  .session .pub em { font-style:normal; color:var(--lime); font-weight:600; }
+
+  /* 2 · it reaches them: the notice drops onto the phone */
+  .reach { position:relative; width:min(300px, 80%); margin:0 auto; }
+  .notif { position:absolute; top:58px; left:-34px; right:-34px; z-index:2; display:grid; grid-template-columns:38px 1fr; gap:12px; align-items:center; padding:14px 16px; border-radius:22px; }
+  .notif img { width:38px; height:38px; border-radius:10px; }
+  .notif small { display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); font-weight:600; }
+  .notif b { display:block; font-size:15px; font-weight:600; margin-top:2px; }
+  .notif span { display:block; font-size:13px; color:var(--ink2); }
+  .kg { position:absolute; left:-70px; bottom:90px; z-index:2; padding:16px 20px; border-radius:22px; }
+  .kg .v { font-family:var(--display); font-weight:800; font-size:56px; line-height:1; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+  .kg .v small { font-size:20px; color:var(--ink2); font-weight:600; letter-spacing:0; }
+  .kg p { margin:6px 0 0; font-size:13px; color:var(--ink2); }
+  .kg p strong { color:var(--lime); font-weight:600; }
+
+  /* 3 · they train: the clock runs, "You" joins the board */
+  .train { position:relative; width:min(290px, 78%); margin:0 auto; }
+  .board-card { position:absolute; right:-90px; bottom:60px; z-index:2; width:280px; padding:16px; border-radius:24px; }
+  .board-card .label { margin:0 4px 10px; }
+  .board-card .row { font-size:18px; padding:10px 14px; border-radius:14px; grid-template-columns:30px 1fr auto; }
+  .board-card .row + .row { margin-top:6px; }
+  .board-card .row .pos { font-size:12px; }
+
+  /* 4 · how it landed: load bars against the normal range */
+  .dash { padding:24px; border-radius:28px; }
+  .dash-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .dash-top b { font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:-.02em; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .stats div { padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.06); }
+  .stats b { display:block; font-family:var(--display); font-size:28px; font-weight:800; letter-spacing:-.03em; }
+  .stats span { font-size:13px; color:var(--ink2); }
+  .loads { margin-top:18px; display:grid; gap:10px; }
+  .load { display:grid; grid-template-columns:64px 1fr auto; gap:10px; align-items:center; font-size:14px; }
+  .load .track { position:relative; height:10px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .load .track::before { content:""; position:absolute; top:0; bottom:0; left:50%; width:31.25%; background:rgba(255,255,255,.08); }
+  .load .fill { position:absolute; inset:0 auto 0 0; width:var(--w); border-radius:999px; background:var(--ink2); transform-origin:left; }
+  .load.hot .fill { background:#FFB020; }
+  .load.idle .fill { background:#FF6B5A; }
+  .load em { font-style:normal; text-align:right; color:var(--ink2); font-variant-numeric:tabular-nums; }
+  .load.hot em { color:#FFB020; }
+  .load.idle em { color:#FF6B5A; }
+  .legend { margin-top:8px; font-size:12px; color:var(--ink3); }
+  .ai { margin-top:16px; padding:14px 16px; border-radius:18px; background:rgba(204,255,0,.08); box-shadow:inset 0 0 0 1px rgba(204,255,0,.25); }
+  .ai p { margin:6px 0 0; font-size:15px; }
+
+  @supports (animation-timeline: view()) {
+    .compose .blk { animation:blkIn linear both; animation-timeline:view(); }
+    .compose .blk:nth-child(2) { animation-range:entry 30% cover 38%; }
+    .compose .blk:nth-child(3) { animation-range:entry 50% cover 44%; }
+    .compose .blk:nth-child(4) { animation-range:entry 70% cover 50%; }
+    @keyframes blkIn { from { opacity:0; translate:-30px 0; scale:.96; } }
+    .compose .board .l span { display:block; animation:strike linear both; animation-timeline:view(); animation-range:entry 60% cover 50%; }
+    @keyframes strike { to { opacity:.35; } }
+    .notif { animation:drop2 linear both; animation-timeline:view(); animation-range:entry 40% cover 35%; }
+    @keyframes drop2 { from { opacity:0; translate:0 -70px; scale:.92; filter:blur(6px); } }
+    .kg { animation:pop linear both; animation-timeline:view(); animation-range:entry 70% cover 50%; }
+    @keyframes pop { from { opacity:0; translate:-30px 20px; scale:.9; } }
+    .board-card { animation:pop linear both; animation-timeline:view(); animation-range:entry 40% cover 40%; }
+    .board-card .row.you { animation:youIn linear both; animation-timeline:view(); animation-range:entry 60% cover 50%; }
+    @keyframes youIn { from { opacity:0; translate:60px 0; } }
+    .load .fill { animation:grow linear both; animation-timeline:view(); animation-range:entry 30% cover 45%; }
+    @keyframes grow { from { transform:scaleX(0); } }
+    .ai { animation:pop linear both; animation-timeline:view(); animation-range:entry 50% cover 45%; }
+    .phases i.on { background:linear-gradient(90deg, var(--lime) 0 0) 0 0/0% 100% no-repeat, rgba(255,255,255,.12); animation:fillPh linear both; animation-timeline:view(); animation-range:entry 30% cover 45%; }
+    @keyframes fillPh { to { background-size:100% 100%, auto; } }
+  }
+
+  @media (max-width: 900px) {
+    .week { top:80px; height:64px; margin-top:32px; }
+    .week .strip { border-radius:18px; }
+    .week a, .week.stuck a { padding:10px 4px 12px; text-align:center; }
+    .week small { font-size:10.5px; white-space:nowrap; }
+    .week b, .week.stuck b { font-size:14px; letter-spacing:-.01em; }
+    .week i { display:none; }
+    .week b .lg { display:none; }
+    .week b .sm { display:inline; }
+    .week b { white-space:nowrap; }
+    .week a::after { left:10px; right:10px; }
+    .chap { grid-template-columns:1fr; gap:56px; }
+    .chap .visual { order:2; }
+    .compose { grid-template-columns:1fr; gap:18px; }
+    .compose .flow span { display:inline-block; rotate:90deg; }
+    .notif { left:-14px; right:-14px; }
+    .kg { left:-10px; }
+    .board-card { right:-10px; width:240px; }
+  }
+
+  /* ---------- hero: halves on wide screens, a switch on phones ---------- */
+  .hero2 { position:relative; }
+  .hero2 .ph, .half .ph { position:absolute; inset:0; background:var(--img) center 35%/cover; filter:grayscale(1) contrast(1.15) brightness(.5); }
+  .mob > .ph::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,11,.45), rgba(10,10,11,.2) 40%, #0A0A0B); }
+  .split .bh { animation:rise 1s var(--ease) both .15s; }
+  .split .bh > span { display:inline !important; }
+  .split .bh > span + span::before { content:" "; }
+  .half .in { animation:rise 1s var(--ease) both .4s; }
+  .half[data-side="ai"] .in { animation-delay:.5s; }
+  /* B: halves */
+  .split { display:flex; }
+  .split .bh { position:absolute; z-index:3; top:96px; left:0; right:0; text-align:center; font-size:clamp(40px, 5.4vw, 80px) !important; pointer-events:none; padding:0 16px; }
+  .split .bh span { display:inline !important; }
+  .half { position:relative; flex:1; min-height:100svh; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; padding:0 clamp(20px, 4vw, 56px) 110px; transition:flex 1s var(--spring); border-right:1px solid rgba(255,255,255,.06); }
+  .half .ph { transition:filter .9s var(--ease), transform 1.4s var(--ease); }
+  .half::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,11,.55), rgba(10,10,11,.1) 45%, #0A0A0B 92%); }
+  .half .in { position:relative; z-index:2; max-width:420px; display:flex; flex-direction:column; gap:6px; }
+  .half .k { color:var(--lime); font-weight:600; font-size:14px; }
+  .half b { font-family:var(--display); font-size:clamp(30px, 3.4vw, 46px); letter-spacing:-.035em; line-height:1.05; }
+  .half p { margin:4px 0 0; color:var(--ink2); font-size:17px; line-height:1.45; }
+  .half .go { margin-top:14px; font-weight:600; }
+  .half .phone { position:absolute; z-index:1; right:clamp(16px, 4vw, 56px); bottom:-40px; max-width:250px; opacity:0; transform:translateY(80px) rotate(4deg); transition:opacity .6s, transform 1s var(--spring); }
+  .split:has(.half:hover) .half:not(:hover) { flex:.55; }
+  .split:has(.half:hover) .half:not(:hover) .in { opacity:.5; }
+  .half:hover { flex:1.6; }
+  .half:hover .ph { filter:grayscale(.15) contrast(1.05) brightness(.6); transform:scale(1.04); }
+  .half:hover .phone { opacity:1; transform:translateY(0) rotate(-3deg); }
+  .half[data-side="coach"]:hover::before { content:""; position:absolute; inset:0; z-index:1; background:radial-gradient(80% 60% at 30% 100%, rgba(204,255,0,.22), transparent); }
+  .half .in { transition:opacity .5s; }
+
+  /* C: switch */
+  .seg { position:relative; display:inline-grid; grid-template-columns:1fr 1fr; padding:5px; border-radius:999px; margin-bottom:34px; }
+  .seg button { position:relative; z-index:1; font:inherit; font-weight:600; font-size:16px; color:var(--ink2); background:none; border:0; padding:12px 22px; border-radius:999px; cursor:pointer; transition:color .4s; }
+  .seg button[aria-checked="true"] { color:#0A0A0B; }
+  .seg .pill { position:absolute; top:5px; bottom:5px; left:5px; width:calc(50% - 5px); border-radius:999px; background:var(--lime); box-shadow:0 8px 30px -8px rgba(204,255,0,.6); transition:transform .8s var(--spring); }
+  .mob[data-pick="ai"] .seg .pill { transform:translateX(100%); }
+  .swap { display:grid; }
+  .swap > div { grid-area:1/1; display:flex; flex-direction:column; align-items:flex-start; gap:22px; }
+  .swap p { margin:0; color:var(--ink2); font-size:19px; line-height:1.45; max-width:480px; }
+  .swap .display span { transition:transform .9s var(--spring), opacity .5s, filter .5s; }
+  .swap .display span:nth-child(2) { transition-delay:.06s; }
+  .swap p, .swap .btn { transition:opacity .5s .1s, transform .8s var(--spring) .1s; }
+  .mob[data-pick="coach"] [data-for="ai"] .display span, .mob[data-pick="ai"] [data-for="coach"] .display span { opacity:0; transform:translateY(40%); filter:blur(8px); }
+  .mob[data-pick="coach"] [data-for="ai"] :is(p, .btn), .mob[data-pick="ai"] [data-for="coach"] :is(p, .btn) { opacity:0; transform:translateY(16px); pointer-events:none; }
+  .mob[data-pick="coach"] [data-for="ai"], .mob[data-pick="ai"] [data-for="coach"] { pointer-events:none; }
+  .stack { display:grid; perspective:1200px; }
+  .stack img { grid-area:1/1; transition:transform 1s var(--spring), opacity .6s; }
+  .mob[data-pick="coach"] .stack img[data-for="ai"] { transform:translateX(30%) scale(.9) rotateY(-18deg); opacity:0; }
+  .mob[data-pick="ai"] .stack img[data-for="coach"] { transform:translateX(-30%) scale(.9) rotateY(18deg); opacity:0; }
+
+
+  .mob { position:relative; overflow:hidden; display:none; }
+  .mob .wrap { position:relative; z-index:1; display:grid; gap:36px; padding-block:104px 120px; }
+  .mob .display { font-size:clamp(44px, 13vw, 72px); font-weight:800; line-height:.98; letter-spacing:-.045em; margin:0; }
+  .mob .display span { display:block; }
+  .mob .phone { justify-self:center; max-width:240px; width:100%; }
+  .seg { width:100%; max-width:380px; margin-bottom:28px; }
+  .seg button { padding:12px 10px; font-size:15px; }
+  @media (max-width: 900px) {
+    .split { display:none; }
+    .mob { display:block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack img, .swap *, .half, .half * { transition-duration:.2s !important; }
+  }
   </style>
 
   <script type="application/ld+json">
@@ -140,500 +579,334 @@
     "applicationCategory": "HealthApplication",
     "url": "https://aura.pampaiter.com/",
     "inLanguage": "es",
-    "description": "El compañero de entreno del atleta funcional: importa el WOD de tu box de una foto, entrena y registra tu progreso. CrossFit y HYROX.",
+    "description": "La app del coach y del atleta funcional: programa la semana, les llega al móvil y ves cómo cayó; y un plan IA hasta tu competición. CrossFit y HYROX.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
     "publisher": { "@type": "Organization", "name": "PAMPA ITER SL", "url": "https://pampaiter.com" }
   }
   </script>
 </head>
+<body>
 
-<body class="grain bg-bg text-ink font-sans antialiased selection:bg-primary selection:text-bg overflow-x-hidden">
-
-  <div id="progress"></div>
-
-  <!-- ===== NAV ===== -->
-  <header class="fixed top-0 inset-x-0 z-50">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <nav class="mt-3 flex items-center justify-between rounded-2xl border border-border/80 bg-bg/70 backdrop-blur-xl px-4 py-3">
-        <a href="#top" class="flex items-center gap-2.5" aria-label="Aura inicio">
-          <img src="assets/aura_logo.png" alt="Aura" class="h-8 w-8" />
-          <span class="font-mono font-extrabold tracking-[0.18em] text-[15px]">AURA</span>
-        </a>
-        <div class="hidden md:flex items-center gap-8 text-sm text-ink2">
-          <a href="#importar" class="hover:text-ink transition-colors">Importar</a>
-          <a href="#progreso" class="hover:text-ink transition-colors">Progreso</a>
-          <a href="#comunidad" class="hover:text-ink transition-colors">Comunidad</a>
-          <a href="#pricing" class="hover:text-ink transition-colors">Precios</a>
-          <a href="coaches.es.html" class="hover:text-ink transition-colors">Coaches</a>
-        </div>
-        <div class="flex items-center gap-4">
-          <span class="label text-[11px] whitespace-nowrap"><a href="index.html" class="text-ink2 hover:text-ink transition-colors">EN</a> <span class="text-ink3">·</span> <span class="text-primary">ES</span></span>
-          <a href="#download" class="btn-primary cursor-pointer rounded-full px-4 py-2 text-xs label">Descargar</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ===== HERO ===== -->
-  <section id="top" class="relative pt-36 sm:pt-44 pb-20 overflow-hidden">
-    <div class="grid-bg absolute inset-0 -z-10"></div>
-    <div class="glow absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-primary/20 -z-10"></div>
-    <div class="glow absolute top-40 right-10 h-72 w-72 rounded-full bg-secondary/10 -z-10"></div>
-
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
-      <div data-stagger>
-        <div class="reveal inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1.5 mb-7">
-          <span class="h-1.5 w-1.5 rounded-full bg-primary animate-pulse"></span>
-          <span class="label text-[11px] text-ink2">CrossFit · HYROX · Entreno funcional</span>
-        </div>
-        <h1 class="font-mono font-extrabold leading-[1.04] text-[2.3rem] sm:text-[3.4rem] tracking-tight">
-          <span class="reveal block">Tu <span class="text-primary">WOD</span> en segundos.</span>
-          <span class="reveal block">Tu <span class="text-primary">progreso</span> para siempre.</span>
-          <span class="reveal block">Tu <span class="text-primary">gente</span> contigo.</span>
-        </h1>
-        <p class="reveal mt-7 max-w-md text-lg text-ink2 leading-relaxed">
-          Aura es el compañero de entreno del atleta funcional. Importa el WOD de tu box desde una
-          foto, regístralo en segundos y sigue tu progreso de verdad — con tu coach y tu gente,
-          <span class="text-ink">no en su lugar</span>.
-        </p>
-        <div class="reveal mt-9 flex flex-wrap items-center gap-3">
-          <a href="https://play.google.com/store/apps/details?id=com.pampa.aura" target="_blank" rel="noopener" class="cursor-pointer flex items-center gap-3 rounded-xl border border-border bg-surface hover:bg-surface2 transition-colors px-4 py-2.5">
-            <svg viewBox="0 0 24 24" class="h-7 w-7" aria-hidden="true">
-              <path d="M3.6 2.2c-.3.2-.5.6-.5 1.1v17.4c0 .5.2.9.5 1.1l9.3-9.8L3.6 2.2z" fill="#00E0FF"/>
-              <path d="M16.5 8.6 12.9 12l3.6 3.4 4.3-2.4c.7-.4.7-1.6 0-2L16.5 8.6z" fill="#CCFF00"/>
-              <path d="M3.6 2.2 12.9 12l3.6-3.4L5.1 2.4c-.6-.3-1.1-.4-1.5-.2z" fill="#fff"/>
-              <path d="M3.6 21.8c.4.2.9.1 1.5-.2l11.4-6.2L12.9 12 3.6 21.8z" fill="#9A9A9A"/>
-            </svg>
-            <span class="text-left leading-tight"><span class="block text-[10px] text-ink3">Descarga en</span><span class="block text-sm font-semibold text-ink">Google Play</span></span>
-          </a>
-          <a href="https://apps.apple.com/us/app/aura-ai-training-coach/id6773849897" target="_blank" rel="noopener" class="cursor-pointer flex items-center gap-3 rounded-xl border border-border bg-surface hover:bg-surface2 transition-colors px-4 py-2.5">
-            <svg viewBox="0 0 24 24" class="h-7 w-7 fill-ink" aria-hidden="true"><path d="M17.05 12.04c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.25-.86-1.67.03-3.21.97-4.07 2.46-1.73 3-.44 7.46 1.25 9.9.82 1.2 1.8 2.54 3.08 2.49 1.24-.05 1.71-.8 3.21-.8 1.5 0 1.92.8 3.23.78 1.33-.03 2.18-1.22 3-2.42.94-1.39 1.33-2.73 1.35-2.8-.03-.01-2.59-1-2.62-3.93zM14.6 4.8c.69-.83 1.15-1.99 1.02-3.14-.99.04-2.18.66-2.89 1.49-.64.73-1.2 1.9-1.05 3.02 1.1.09 2.23-.56 2.92-1.37z"/></svg>
-            <span class="text-left leading-tight"><span class="block text-[10px] text-ink3">Descarga en la</span><span class="block text-sm font-semibold text-ink">App Store</span></span>
-          </a>
-        </div>
-        <p class="reveal mt-4 label text-[10px] text-ink3">Gratis en Google Play y la App Store</p>
-      </div>
-
-      <div class="reveal relative mx-auto w-full max-w-[320px] tilt-wrap">
-        <div class="glow absolute inset-0 -z-10 rounded-full bg-primary/15"></div>
-        <div class="tilt" data-tilt>
-          <div class="phone"><img src="assets/captures/cap-pulse.png" alt="Pantalla principal de Aura con la sesión de hoy" loading="eager" /></div>
-        </div>
-        <div class="floaty absolute -left-4 sm:-left-10 bottom-24 w-56 rounded-2xl border border-border bg-surface/90 backdrop-blur-xl p-4 shadow-2xl">
-          <div class="flex items-center gap-2.5">
-            <span class="icon-chip grid h-8 w-8 place-items-center rounded-lg">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4"><path d="M3 8a2 2 0 0 1 2-2h1.5l1-2h5l1 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
-            </span>
-            <div><p class="label text-[9px] text-ink3">De una foto</p><p class="text-sm font-semibold">Importado en 1 tap</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== MARQUEE ===== -->
-  <div class="border-y border-border bg-surface/40 py-4 overflow-hidden">
-    <div class="marquee-track label text-sm text-ink3">
-      <span>Importa por foto</span><span class="text-primary">◆</span>
-      <span>Importa por enlace</span><span class="text-primary">◆</span>
-      <span>Registra en segundos</span><span class="text-primary">◆</span>
-      <span>PRs para siempre</span><span class="text-primary">◆</span>
-      <span>La pizarra del box</span><span class="text-primary">◆</span>
-      <span>Comparte tu WOD</span><span class="text-primary">◆</span>
-      <span>Importa por foto</span><span class="text-primary">◆</span>
-      <span>Importa por enlace</span><span class="text-primary">◆</span>
-      <span>Registra en segundos</span><span class="text-primary">◆</span>
-      <span>PRs para siempre</span><span class="text-primary">◆</span>
-      <span>La pizarra del box</span><span class="text-primary">◆</span>
-      <span>Comparte tu WOD</span><span class="text-primary">◆</span>
+<nav>
+  <div class="bar glass glass-lg">
+    <a class="brand" href="#top" aria-label="Aura inicio"><img src="assets/aura_logo.png" alt="" />AURA</a>
+    <div class="links"><a href="#programas">Coaches</a><a href="#competicion">Competición</a><a href="#entrenan">Atletas</a><a href="#pricing">Precios</a></div>
+    <div class="nav-right">
+      <span class="lang"><a href="index.html">EN</a> · <span class="lime">ES</span></span>
+      <a class="btn btn-lime" href="#download">Descargar</a>
     </div>
   </div>
+</nav>
 
-  <!-- ===== PILAR 1 · IMPORTAR ===== -->
-  <section id="importar" class="relative py-24 sm:py-28 border-t border-border overflow-hidden">
-    <div class="glow absolute top-1/3 -left-20 h-80 w-80 rounded-full bg-primary/8 -z-10"></div>
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
-      <div data-stagger>
-        <p class="reveal label text-xs text-primary mb-4">01 · Tu WOD en segundos</p>
-        <h2 class="clip text-4xl sm:text-5xl font-extrabold tracking-tight">El WOD de tu box,<br/>en tu móvil en segundos.</h2>
-        <p class="reveal mt-6 text-lg text-ink2 leading-relaxed max-w-lg">
-          Hazle una foto a la pizarra o pega el enlace que te pasó tu box. Aura lo lee, lo entiende y lo
-          deja listo para entrenar y registrar. La fricción de entrada es el enemigo número uno —
-          y aquí desaparece.
-        </p>
-        <p class="reveal mt-4 text-[15px] text-ink3 leading-relaxed max-w-lg">
-          No sustituye a tu coach: <span class="text-ink">importa su programación</span>. Sigues
-          el WOD que ya te dan; Aura lo digitaliza, te pone los timers y lo guarda.
-        </p>
-        <div class="reveal mt-8 flex flex-wrap gap-2.5">
-          <span class="pill inline-flex items-center gap-2 px-4 py-2 text-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-primary"><path d="M3 8a2 2 0 0 1 2-2h1.5l1-2h5l1 2H19a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto de la pizarra</span>
-          <span class="pill inline-flex items-center gap-2 px-4 py-2 text-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-primary"><path d="M9.5 14.5l5-5"/><path d="M11 6.5l1-1a3.5 3.5 0 0 1 5 5l-1 1"/><path d="M13 17.5l-1 1a3.5 3.5 0 0 1-5-5l1-1"/></svg>Enlace compartido</span>
-          <span class="pill inline-flex items-center gap-2 px-4 py-2 text-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-primary"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.5 1.5"/><path d="M9 2h6"/></svg>Timers listos</span>
-          <span class="pill inline-flex items-center gap-2 px-4 py-2 text-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-primary"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Registro rápido</span>
+<header class="hero2" id="top">
+  <!-- Wide screens: two halves; the one you point at grows, comes to colour and shows its phone. -->
+  <div class="split">
+    <h1 class="display bh"><span>Tu planificación,</span><span>en su <span class="lime">móvil</span>.</span></h1>
+    <a class="half" data-side="coach" href="#coaches" style="--img:url('assets/photos/gym.jpg')">
+      <div class="ph" role="img" aria-label="Un box vacío, listo para la clase"></div>
+      <div class="in"><span class="k">Entreno a otros</span><b>Soy coach</b><p>Programas la semana. A cada atleta le llega con sus kilos.</p><span class="go">Ver cómo funciona →</span></div>
+      <div class="phone"><img src="assets/coach/es/5-landed.jpg" alt="El coach programa la semana del grupo RX en Aura" /></div>
+    </a>
+    <a class="half" data-side="ai" href="#competicion" style="--img:url('assets/photos/lift.jpg')">
+      <div class="ph" role="img" aria-label="Atleta preparando un peso muerto en un box"></div>
+      <div class="in"><span class="k">Entreno por mi cuenta</span><b>Tengo una competición</b><p>Dime la fecha. Aura te prepara el plan por fases.</p><span class="go">Preparar mi plan →</span></div>
+      <div class="phone"><img src="assets/captures/cap-planning.png" alt="Plan por fases hacia la competición, semana 3: acumulación" loading="lazy" /></div>
+    </a>
+  </div>
+  <!-- Phones: one hero with a switch; headline, copy, button and phone follow it. -->
+  <div class="mob" data-pick="coach">
+    <div class="ph" style="--img:url('assets/photos/hero.jpg')"></div>
+    <div class="wrap">
+      <div>
+        <div class="seg glass glass-lg" role="radiogroup" aria-label="Quién eres">
+          <span class="pill"></span>
+          <button type="button" role="radio" data-pick="coach" aria-checked="true">Soy coach</button>
+          <button type="button" role="radio" data-pick="ai" aria-checked="false">Me preparo solo</button>
         </div>
-      </div>
-      <div class="reveal relative mx-auto w-full max-w-[300px]">
-        <div class="glow absolute inset-0 -z-10 rounded-full bg-primary/12"></div>
-        <div class="phone"><img src="assets/captures/cap-newsession.png" alt="Pantalla de nueva sesión: genera con IA o importa desde una foto" loading="lazy" /></div>
-        <div class="floaty absolute -right-4 sm:-right-8 top-20 w-52 rounded-2xl border border-border bg-surface/90 backdrop-blur-xl p-4 shadow-2xl">
-          <p class="label text-[9px] text-ink3 mb-1">Pizarra → App</p>
-          <p class="text-sm font-semibold leading-snug">"21-15-9 · Thruster + Pull-up" leído y listo.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== PILAR 2 · PROGRESO ===== -->
-  <section id="progreso" class="relative py-24 sm:py-28 border-t border-border overflow-hidden">
-    <div class="glow absolute top-1/3 -right-20 h-80 w-80 rounded-full bg-primary/8 -z-10"></div>
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
-      <div class="order-2 lg:order-1 reveal relative mx-auto w-full max-w-[300px]">
-        <div class="glow absolute inset-0 -z-10 rounded-full bg-primary/12"></div>
-        <div class="phone"><img src="assets/captures/cap-log.png" alt="Training log con tonelaje semanal, mezcla de entreno y sesiones por semana" loading="lazy" /></div>
-        <!-- coach line card (typewriter) -->
-        <div class="floaty absolute -left-6 sm:-left-12 bottom-16 w-60 rounded-2xl border border-border bg-surface/95 backdrop-blur-xl p-4 shadow-2xl">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full rounded-full bg-secondary opacity-60 animate-ping"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-secondary"></span></span>
-            <span class="label text-[9px] text-ink3">Tu coach</span>
+        <div class="swap">
+          <div data-for="coach">
+            <h2 class="display"><span>Programa la semana.</span><span class="lime">Les llega sola.</span></h2>
+            <p>Programas la semana como siempre. A cada atleta le llega con sus kilos, y tú ves quién la hizo y cómo le fue.</p>
+            <a class="btn btn-lime" href="#coaches">Ver cómo funciona</a>
           </div>
-          <p class="text-[13px] text-ink leading-snug min-h-[2.5rem]"><span data-typewriter>&nbsp;</span><span class="caret" aria-hidden="true">&nbsp;</span></p>
-        </div>
-      </div>
-      <div class="order-1 lg:order-2" data-stagger>
-        <p class="reveal label text-xs text-primary mb-4">02 · Tu progreso para siempre</p>
-        <h2 class="clip text-4xl sm:text-5xl font-extrabold tracking-tight">Cada PR, cada kilo —<br/>guardado para siempre.</h2>
-        <p class="reveal mt-6 text-lg text-ink2 leading-relaxed max-w-lg">
-          PRs, tonelaje, 1RM estimado y la tendencia de cada movimiento. Y tras cada sesión, tu
-          coach IA te la lee y te dice qué significó. El registro es la razón de volver.
-        </p>
-        <p class="reveal mt-4 text-[15px] text-ink3 leading-relaxed max-w-lg">
-          Tus datos son tuyos y crecen contigo — sesión tras sesión, año tras año.
-        </p>
-        <div class="reveal mt-8 flex items-center gap-6">
-          <div class="flex flex-wrap gap-2.5">
-            <span class="pill px-4 py-2 text-sm">PRs</span>
-            <span class="pill px-4 py-2 text-sm">Tonelaje</span>
-            <span class="pill px-4 py-2 text-sm">1RM estimado</span>
-            <span class="pill px-4 py-2 text-sm">Insights IA</span>
-          </div>
-        </div>
-        <div class="reveal mt-8 tile p-6 max-w-lg flex items-center justify-between gap-4">
-          <div>
-            <p class="label text-[10px] text-ink3 mb-1">Back Squat · 1RM estimado</p>
-            <p class="font-mono font-extrabold text-3xl">120 <span class="text-lg text-ink3">kg</span> <span class="text-success text-base font-bold">+18</span></p>
-            <p class="text-[13px] text-ink3 mt-1.5">Desde 102 kg en marzo · <span class="text-ink2">6 meses</span></p>
-          </div>
-          <div class="shrink-0">
-            <svg viewBox="0 0 120 60" class="w-32 h-16" fill="none" aria-hidden="true">
-              <polyline class="spark" points="2,52 22,46 42,44 62,32 82,30 100,16 118,8" stroke="#CCFF00" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <div class="flex justify-between label text-[9px] text-ink3 px-0.5">
-              <span>MAR</span><span>SEP</span>
-            </div>
+          <div data-for="ai">
+            <h2 class="display"><span>Dime la fecha.</span><span class="lime">Te hago el plan.</span></h2>
+            <p>Aura te prepara el plan, por fases, hasta el día.</p>
+            <a class="btn btn-lime" href="#competicion">Preparar mi plan</a>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== PILAR 3 · COMUNIDAD / PIZARRA ===== -->
-  <section id="comunidad" class="relative py-24 sm:py-28 border-t border-border overflow-hidden">
-    <div class="glow absolute top-1/4 left-1/3 h-80 w-[36rem] rounded-full bg-secondary/10 -z-10"></div>
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-2 gap-16 items-center">
-      <div data-stagger>
-        <p class="reveal label text-xs text-secondary mb-4">03 · Tu gente contigo</p>
-        <h2 class="clip text-4xl sm:text-5xl font-extrabold tracking-tight">El WOD es mejor<br/>cuando lo hacen todos.</h2>
-        <p class="reveal mt-6 text-lg text-ink2 leading-relaxed max-w-lg">
-          Este deporte es comunidad — la pizarra del box es su ritual. Si alguien te comparte un WOD
-          por un enlace, al terminarlo ves quién más lo hizo y con qué marca.
-        </p>
-        <p class="reveal mt-4 text-[15px] text-ink3 leading-relaxed max-w-lg">
-          <span class="text-secondary font-semibold">La pizarra del box, en el móvil.</span> No un
-          ranking de extraños: la gente con la que entrenas. Lo social, siempre gratis.
-        </p>
-        <div class="reveal mt-8 flex flex-wrap gap-2.5">
-          <span class="pill px-4 py-2 text-sm">Share cards</span>
-          <span class="pill px-4 py-2 text-sm" style="border-color:rgba(0,224,255,.35);color:#00E0FF;">La Pizarra</span>
-        </div>
-      </div>
-      <div class="reveal relative mx-auto w-full max-w-[300px]">
-        <div class="glow absolute inset-0 -z-10 rounded-full bg-secondary/12"></div>
-        <div class="phone"><img src="assets/captures/cap-pizarra.png" alt="La Pizarra: quién del box hizo el WOD de hoy y con qué marca" loading="lazy" /></div>
+      <div class="phone stack">
+        <img data-for="coach" src="assets/coach/es/5-landed.jpg" alt="El coach programa la semana del grupo RX en Aura" />
+        <img data-for="ai" src="assets/captures/cap-planning.png" alt="Plan por fases hacia la competición, semana 3: acumulación" loading="lazy" />
       </div>
     </div>
-  </section>
+  </div>
+</header>
 
-  <!-- ===== PARA TU BOX ===== -->
-  <section id="box" class="relative py-24 sm:py-28 border-t border-border overflow-hidden">
-    <div class="grid-bg absolute inset-0 -z-10 opacity-60"></div>
-    <div class="mx-auto max-w-5xl px-5 sm:px-8">
-      <div class="max-w-2xl mb-14" data-stagger>
-        <p class="reveal label text-xs text-primary mb-4">Para coaches y boxes</p>
-        <h2 class="clip text-4xl sm:text-5xl font-extrabold tracking-tight">¿Programas para un box?<br/>Aura reparte tu WOD.</h2>
-        <p class="reveal mt-6 text-lg text-ink2 leading-relaxed">
-          Comparte el WOD del día por el WhatsApp del box. Cada atleta lo importa con un tap,
-          entrena y lo registra. Tú sigues programando; Aura hace el resto.
-        </p>
-      </div>
-      <div data-stagger class="grid md:grid-cols-3 gap-6">
-        <div class="reveal tile p-7">
-          <span class="font-mono font-extrabold text-6xl text-surface2">01</span>
-          <h3 class="text-lg font-bold mt-2 mb-2">Compartes el enlace</h3>
-          <p class="text-ink2 text-[15px] leading-relaxed">Pega el WOD del día en el grupo del box. Un solo enlace.</p>
-        </div>
-        <div class="reveal tile p-7">
-          <span class="font-mono font-extrabold text-6xl text-surface2">02</span>
-          <h3 class="text-lg font-bold mt-2 mb-2">Cada atleta importa</h3>
-          <p class="text-ink2 text-[15px] leading-relaxed">Un tap y lo tienen listo: timers, movimientos y registro.</p>
-        </div>
-        <div class="reveal tile p-7">
-          <span class="font-mono font-extrabold text-6xl text-primary/30">03</span>
-          <h3 class="text-lg font-bold mt-2 mb-2">Entrenan y aparecen</h3>
-          <p class="text-ink2 text-[15px] leading-relaxed">Sus marcas se juntan en la pizarra del WOD. La del box, en digital.</p>
-        </div>
-      </div>
-      <div class="reveal mt-10 tile p-7 max-w-2xl">
-        <p class="label text-[10px] text-primary mb-2">Lo estamos construyendo con boxes reales</p>
-        <p class="text-ink text-[17px] leading-relaxed">
-          Lo siguiente que queremos darte es <span class="font-semibold">saber cómo le cayó tu programación</span>:
-          cada domingo, cuántos hicieron cada WOD y cuánto costó. Todavía no existe — lo estamos
-          diseñando con los boxes que se apunten ahora.
-        </p>
-        <p class="text-ink2 text-[15px] leading-relaxed mt-3">
-          Si programas para un box y eso te serviría, escríbenos y lo hablamos.
-        </p>
-        <a href="mailto:info@pampaiter.com?subject=Aura%20para%20mi%20box" class="btn-primary cursor-pointer inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold mt-5">
-          Hablemos de mi box →
-        </a>
-      </div>
+<div class="story">
+<div class="week">
+  <div class="wrap">
+    <div class="strip glass glass-lg" role="navigation" aria-label="Una semana con Aura">
+      <a href="#programas"><small>Dom 20:00</small><b><span class="lg">Programas</span><span class="sm">Programas</span></b><i>coach</i></a>
+      <a href="#les-llega"><small>Lun 7:02</small><b><span class="lg">Les llega</span><span class="sm">Les llega</span></b><i>atleta</i></a>
+      <a href="#entrenan"><small>Lun 19:30</small><b><span class="lg">Entrenan</span><span class="sm">Entrenan</span></b><i>atleta</i></a>
+      <a href="#como-cayo"><small>Dom</small><b><span class="lg">Ves cómo cayó</span><span class="sm">Cómo cayó</span></b><i>coach</i></a>
     </div>
-  </section>
+  </div>
+</div>
 
-  <!-- ===== SHOWCASE ===== -->
-  <section class="relative py-24 sm:py-28 overflow-hidden border-t border-border">
-    <div class="glow absolute top-1/3 left-1/2 -translate-x-1/2 h-80 w-[40rem] rounded-full bg-primary/8 -z-10"></div>
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <p class="reveal label text-xs text-primary mb-4">Por dentro</p>
-        <h2 class="clip text-4xl sm:text-5xl font-extrabold tracking-tight">Hecha oscura. Hecha rápida.<br/>Para usar a las 6am.</h2>
-        <p class="reveal mt-5 text-lg text-ink2">Del WOD de hoy al repaso de la sesión — todo tu entreno, en el bolsillo.</p>
-      </div>
-      <div data-stagger class="flex flex-wrap items-start justify-center gap-x-6 gap-y-12">
-        <figure class="reveal w-[44%] sm:w-[160px] md:w-[176px] xl:w-[198px] xl:-translate-y-6">
-          <div class="phone"><img src="assets/captures/cap-pulse.png" alt="Pulse — inicio diario" loading="lazy" /></div>
-          <figcaption class="label text-[11px] text-ink3 text-center mt-5">Pulse</figcaption>
-        </figure>
-        <figure class="reveal w-[44%] sm:w-[160px] md:w-[176px] xl:w-[198px] xl:translate-y-1">
-          <div class="phone"><img src="assets/captures/cap-newsession.png" alt="Nueva sesión — importar o generar" loading="lazy" /></div>
-          <figcaption class="label text-[11px] text-ink3 text-center mt-5">Nueva sesión</figcaption>
-        </figure>
-        <figure class="reveal w-[44%] sm:w-[160px] md:w-[176px] xl:w-[210px] xl:-translate-y-9 xl:scale-[1.04]">
-          <div class="phone"><img src="assets/captures/cap-coach.png" alt="Sesión en vivo — timer" loading="lazy" /></div>
-          <figcaption class="label text-[11px] text-ink3 text-center mt-5">En vivo</figcaption>
-        </figure>
-        <figure class="reveal w-[44%] sm:w-[160px] md:w-[176px] xl:w-[198px] xl:translate-y-1">
-          <div class="phone"><img src="assets/captures/cap-planning.png" alt="Plan — semana" loading="lazy" /></div>
-          <figcaption class="label text-[11px] text-ink3 text-center mt-5">Plan · Pro</figcaption>
-        </figure>
-        <figure class="reveal w-[44%] sm:w-[160px] md:w-[176px] xl:w-[198px] xl:-translate-y-6">
-          <div class="phone"><img src="assets/captures/cap-insights.png" alt="Repaso de sesión — análisis IA" loading="lazy" /></div>
-          <figcaption class="label text-[11px] text-ink3 text-center mt-5">Repaso</figcaption>
-        </figure>
-      </div>
+<section class="sec" id="programas">
+  <div class="wrap chap" id="coaches">
+    <div class="rv">
+      <div class="when">Dom 20:00 <span>· coach</span></div>
+      <h2 class="display">Escríbelo como siempre.<br/><span class="lime">Aura lo monta.</span></h2>
+      <p class="lede">Pega el texto, díctalo o hazle una foto a la pizarra. Aura lo convierte en bloques, relojes y cargas, y tú decides cuándo lo ven.</p>
+      <a class="link" href="coaches.es.html#ordenador">O programa toda la semana desde el ordenador →</a>
     </div>
-  </section>
-
-  <!-- ===== PRICING ===== -->
-  <section id="pricing" class="relative py-24 sm:py-32 border-t border-border">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-14">
-        <p class="reveal label text-xs text-primary mb-4">Precios</p>
-        <h2 class="clip text-4xl sm:text-5xl font-extrabold tracking-tight">Empieza gratis.</h2>
-        <p class="reveal mt-5 text-lg text-ink2">Lo social, siempre gratis. Pro incluye 7 días de prueba. Cancela cuando quieras.</p>
-      </div>
-      <div data-stagger class="grid lg:grid-cols-3 gap-5 max-w-5xl mx-auto items-start">
-        <!-- FREE -->
-        <div class="reveal tile rounded-3xl p-8">
-          <p class="label text-xs text-ink3">Free</p>
-          <p class="text-sm text-ink mt-2 font-semibold">El registro completo + tu gente</p>
-          <p class="mt-4 font-mono font-extrabold text-5xl">0 €</p>
-          <p class="text-ink3 text-sm mt-1">para siempre</p>
-          <ul class="mt-8 space-y-3.5 text-[15px]">
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Registro e historial ilimitado</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Importación por foto (8/mes)</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-secondary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Recibe y comparte WODs</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-secondary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>La Pizarra + share cards</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>PRs y tonelaje</li>
-          </ul>
-          <a href="#download" class="btn-ghost cursor-pointer mt-9 block text-center rounded-full px-5 py-3 text-sm font-semibold">Empezar gratis</a>
+    <div class="visual">
+      <div class="compose">
+        <div class="board" aria-label="Ejemplo de WOD escrito en la pizarra">
+          <div class="d">LUN · RX</div>
+          <div class="t">RX</div>
+          <div class="l"><span>Back squat 5×5 @75%</span><span>Fran 21-15-9</span><span>Thruster 43 kg · Pull-up</span><span>cap 8'</span><span>Hollow 3×30''</span></div>
         </div>
-        <!-- PLUS -->
-        <div class="reveal tile rounded-3xl p-8">
-          <p class="label text-xs text-secondary">Plus</p>
-          <p class="text-sm text-ink mt-2 font-semibold">Tu coach te entiende</p>
-          <p class="mt-4 font-mono font-extrabold text-5xl">4,99 €<span class="text-xl text-ink3 font-bold">/mes</span></p>
-          <p class="text-ink3 text-xs mt-1">o 34,99 €/año · <span class="text-secondary">ahorras ~42%</span></p>
-          <ul class="mt-8 space-y-3.5 text-[15px]">
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo lo de Free</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Coach line diaria</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Insights tras cada sesión</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Recap + push inteligente</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>80 importaciones/mes</li>
-          </ul>
-          <a href="#download" class="btn-ghost cursor-pointer mt-9 block text-center rounded-full px-5 py-3 text-sm font-semibold">Elegir Plus</a>
-        </div>
-        <!-- PRO -->
-        <div class="reveal tile rounded-3xl p-8">
-          <p class="label text-xs text-primary">Pro</p>
-          <p class="text-sm text-ink mt-2 font-semibold">Tu coach te programa</p>
-          <p class="mt-4 font-mono font-extrabold text-5xl">12,99 €<span class="text-xl text-ink3 font-bold">/mes</span></p>
-          <p class="text-primary text-sm mt-1">7 días gratis</p>
-          <p class="text-ink3 text-xs mt-1">o 89,99 €/año · <span class="text-primary">ahorras ~42%</span></p>
-          <ul class="mt-8 space-y-3.5 text-[15px]">
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo lo de Plus</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="font-semibold">Plan IA semanal</span></li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Periodización adaptativa</li>
-            <li class="flex gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>150 importaciones/mes</li>
-          </ul>
-          <a href="#download" class="btn-primary cursor-pointer mt-9 block text-center rounded-full px-5 py-3 text-sm label">Probar 7 días gratis</a>
+        <div class="flow" aria-hidden="true"><span>→</span></div>
+        <div class="session solid">
+          <div class="label">Lunes · RX · 3 bloques</div>
+          <div class="blk"><i>A</i><div><b>Fuerza</b><span>Back squat · 5×5 · 75 %</span></div></div>
+          <div class="blk"><i>B</i><div><b>WOD · Fran</b><span>21-15-9 · Thruster 43 kg · Pull-up · cap 8'</span></div></div>
+          <div class="blk"><i>C</i><div><b>Accesorio</b><span>Hollow hold · 3 × 30 s</span></div></div>
+          <div class="pub"><span>Se publica</span><em>lunes 7:00</em></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== DOWNLOAD ===== -->
-  <section id="download" class="relative py-24 sm:py-32 overflow-hidden">
-    <div class="glow absolute inset-x-0 -bottom-20 mx-auto h-72 w-[42rem] rounded-full bg-primary/15 -z-10"></div>
-    <div class="mx-auto max-w-3xl px-5 sm:px-8 text-center">
-      <div class="reveal rounded-[2rem] border border-border bg-gradient-to-b from-surface to-[#121212] p-8 sm:p-14">
-        <p class="label text-xs text-primary mb-5">Descargar</p>
-        <h2 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Descarga Aura.</h2>
-        <p class="mt-5 text-lg text-ink2 max-w-md mx-auto">Gratis en Android y iOS. Tu próximo WOD, en segundos.</p>
-        <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
-          <a href="https://play.google.com/store/apps/details?id=com.pampa.aura" target="_blank" rel="noopener" class="cursor-pointer flex items-center gap-3 rounded-xl border border-border bg-surface hover:bg-surface2 transition-colors px-5 py-3">
-            <svg viewBox="0 0 24 24" class="h-7 w-7" aria-hidden="true">
-              <path d="M3.6 2.2c-.3.2-.5.6-.5 1.1v17.4c0 .5.2.9.5 1.1l9.3-9.8L3.6 2.2z" fill="#00E0FF"/>
-              <path d="M16.5 8.6 12.9 12l3.6 3.4 4.3-2.4c.7-.4.7-1.6 0-2L16.5 8.6z" fill="#CCFF00"/>
-              <path d="M3.6 2.2 12.9 12l3.6-3.4L5.1 2.4c-.6-.3-1.1-.4-1.5-.2z" fill="#fff"/>
-              <path d="M3.6 21.8c.4.2.9.1 1.5-.2l11.4-6.2L12.9 12 3.6 21.8z" fill="#9A9A9A"/>
-            </svg>
-            <span class="text-left leading-tight"><span class="block text-[10px] text-ink3">Descarga en</span><span class="block text-sm font-semibold text-ink">Google Play</span></span>
-          </a>
-          <a href="https://apps.apple.com/us/app/aura-ai-training-coach/id6773849897" target="_blank" rel="noopener" class="cursor-pointer flex items-center gap-3 rounded-xl border border-border bg-surface hover:bg-surface2 transition-colors px-5 py-3">
-            <svg viewBox="0 0 24 24" class="h-7 w-7 fill-ink" aria-hidden="true"><path d="M17.05 12.04c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.25-.86-1.67.03-3.21.97-4.07 2.46-1.73 3-.44 7.46 1.25 9.9.82 1.2 1.8 2.54 3.08 2.49 1.24-.05 1.71-.8 3.21-.8 1.5 0 1.92.8 3.23.78 1.33-.03 2.18-1.22 3-2.42.94-1.39 1.33-2.73 1.35-2.8-.03-.01-2.59-1-2.62-3.93zM14.6 4.8c.69-.83 1.15-1.99 1.02-3.14-.99.04-2.18.66-2.89 1.49-.64.73-1.2 1.9-1.05 3.02 1.1.09 2.23-.56 2.92-1.37z"/></svg>
-            <span class="text-left leading-tight"><span class="block text-[10px] text-ink3">Descarga en la</span><span class="block text-sm font-semibold text-ink">App Store</span></span>
-          </a>
+<section class="sec" id="les-llega" style="padding-top:40px">
+  <div class="wrap chap">
+    <div class="visual">
+      <div class="reach">
+        <div class="phone"><img src="assets/captures/cap-pulse.png" alt="Pulse del atleta con la sesión del día que le manda su coach" loading="lazy" /></div>
+        <div class="notif glass glass-lg"><img src="assets/aura_icon.png" alt="" /><div><small><span>AURA</span><span>ahora</span></small><b>Tu coach ha publicado la sesión</b><span>Fuerza de pierna · 3 bloques</span></div></div>
+        <div class="kg glass glass-lg"><div class="label">Back squat · serie 1</div><div class="v"><span data-count="60" data-from="0">60</span><small> kg</small></div><p><strong>75 %</strong> de tu PR de 80 kg</p></div>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="when">Lun 7:02 <span>· atleta</span></div>
+      <h2 class="display">Les llega sola,<br/><span class="lime">con sus kilos</span>.</h2>
+      <p class="lede">A las 7:00 la sesión se abre y cada atleta recibe el aviso. Cada uno ve su peso sacado de su propio PR: nadie te pregunta cuánto meter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="entrenan">
+  <div class="band-photo" role="img" aria-label="Manos agarrando una barra antes de levantar"></div>
+  <div class="wrap">
+    <div class="rv" id="atleta">
+      <div class="when">Lun 19:30 <span>· atleta</span></div>
+      <h2 class="display" style="margin-top:18px">Entrenan.<br/><span class="lime">Y se queda guardado.</span></h2>
+      <p class="lede">Timers listos, el registro en segundos y sus PRs para siempre. Al terminar un WOD compartido, ven quién más lo hizo y con qué marca.</p>
+      <div class="tags"><span>Timers</span><span>PRs</span><span>Tonelaje</span><span>La Pizarra</span></div>
+    </div>
+    <div class="visual">
+      <div class="train">
+        <div class="phone"><img src="assets/captures/cap-coach.png" alt="El player de Aura con el timer de la sesión en marcha" loading="lazy" /></div>
+        <div class="board-card glass glass-lg" id="comunidad" role="table" aria-label="Ejemplo de pizarra del WOD">
+          <div class="label lime">La Pizarra · Fran</div>
+          <div class="row" role="row"><span class="pos">01</span><span>martu_wod<span class="pr-tag">PR</span></span><span class="time">2:58</span></div>
+          <div class="row you" role="row"><span class="pos">02</span><span>Tú</span><span class="time">3:22</span></div>
+          <div class="row" role="row"><span class="pos">03</span><span>nico.box</span><span class="time">3:40</span></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ===== FOOTER ===== -->
-  <footer class="border-t border-border">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-        <a href="#top" class="flex items-center gap-2.5">
-          <img src="assets/aura_logo.png" alt="Aura" class="h-8 w-8" />
-          <span class="font-mono font-extrabold tracking-[0.18em] text-[15px]">AURA</span>
-        </a>
-        <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-ink2">
-          <a href="#importar" class="hover:text-ink transition-colors">Importar</a>
-          <a href="#pricing" class="hover:text-ink transition-colors">Precios</a>
-          <a href="coaches.es.html" class="hover:text-ink transition-colors">Coaches</a>
-          <a href="terms.es.html" class="hover:text-ink transition-colors">Términos</a>
-          <a href="privacy.es.html" class="hover:text-ink transition-colors">Privacidad</a>
-          <a href="support.es.html" class="hover:text-ink transition-colors">Soporte</a>
-          <a href="legal.es.html" class="hover:text-ink transition-colors">Aviso legal</a>
-          <a href="mailto:info@pampaiter.com" class="hover:text-ink transition-colors">Contacto</a>
-        </div>
-      </div>
-      <div class="mt-10 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink3">
-        <p>© 2026 PAMPA ITER SL. Todos los derechos reservados.</p>
-        <p class="label text-[10px]">Un producto Aura · Hecho para atletas</p>
+<section class="band" id="como-cayo">
+  <div class="band-photo" role="img" aria-label="Interior de un box con racks y bancos" style="background-image:url('assets/photos/gym.jpg'); background-position:center;"></div>
+  <div class="wrap">
+    <div class="rv">
+      <div class="when">Dom <span>· coach</span></div>
+      <h2 class="display" style="margin-top:18px">Y el domingo,<br/><span class="lime">ves cómo cayó</span>.</h2>
+      <p class="lede">Quién la hizo, cuánto le costó y quién se sale de su carga normal. Sabes a quién escribir sin perseguir a nadie.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" href="coaches.es.html">Aura para coaches <span class="arrow">→</span></a>
+        <small>Gratis hasta 3 atletas. Tus atletas no pagan.</small>
       </div>
     </div>
-  </footer>
+    <div class="dash glass glass-lg">
+      <div class="dash-top"><b>RX</b><span class="label">Semana 2 de 3 · Acumulación</span></div>
+      <div class="stats">
+        <div><b>8/10</b><span>hicieron la sesión</span></div>
+        <div><b>7,4</b><span>esfuerzo medio (RPE)</span></div>
+      </div>
+      <div class="loads">
+        <div class="load"><span>Martu</span><div class="track"><div class="fill" style="--w:66%"></div></div><em>105 %</em></div>
+        <div class="load"><span>Nico</span><div class="track"><div class="fill" style="--w:58%"></div></div><em>93 %</em></div>
+        <div class="load hot"><span>Laura</span><div class="track"><div class="fill" style="--w:89%"></div></div><em>142 %</em></div>
+        <div class="load"><span>Carlos</span><div class="track"><div class="fill" style="--w:70%"></div></div><em>112 %</em></div>
+        <div class="load idle"><span>Ana</span><div class="track"><div class="fill" style="--w:4%"></div></div><em>sin entrenar</em></div>
+      </div>
+      <div class="legend">Carga de la semana frente a su rango normal (80–130 %)</div>
+      <div class="ai"><div class="label lime">La IA te sugiere</div><p>Laura lleva dos semanas por encima de su carga normal. Pregúntale cómo está durmiendo.</p></div>
+    </div>
+  </div>
+</section>
+</div>
 
-  <script>
-    (function () {
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+<section class="band" id="competicion">
+  <div class="band-photo" role="img" aria-label="Manos agarrando una barra antes de levantar" style="background-image:url('assets/photos/hero.jpg'); background-position:center 30%;"></div>
+  <div class="wrap">
+    <div class="rv">
+      <div class="label lime">Para atletas con competición</div>
+      <h2 class="display" style="margin-top:14px">¿Tienes una<br/><span class="lime">competición</span>?</h2>
+      <p class="lede">Elige tu competición y Aura te prepara el plan por fases: base, fuerza, específico y descarga. Bloques de 4 semanas, contados hacia atrás desde el día.</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" href="https://catchupheats.com" target="_blank" rel="noopener">Busca tu competición <span class="arrow">→</span></a>
+        <small>O elígela dentro de la app.</small>
+      </div>
+    </div>
+    <div class="comp glass glass-lg rv">
+      <div class="label">Tu competición · sáb 14 mar</div>
+      <div class="num"><span data-count="14" data-from="30">14</span><small> semanas</small></div>
+      <div class="phases" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="phase-names"><span>Base</span><span>Fuerza</span><span>Específico</span><span>Descarga</span></div>
+      <div class="weeks">
+        <div class="label lime">Bloque 1 · Base</div>
+        <p>Cuatro semanas de motor y técnica. El bloque 2 te llega solo.</p>
+      </div>
+      <p class="comp-note"><strong>Incluido en Plus, 4,99 €/mes.</strong> Con Pro, el plan se adapta cada semana a lo que registras.</p>
+    </div>
+  </div>
+</section>
 
-      var bar = document.getElementById('progress');
-      if (bar && !reduce) {
-        var ticking = false;
-        window.addEventListener('scroll', function () {
-          if (ticking) return; ticking = true;
-          requestAnimationFrame(function () {
-            var h = document.documentElement;
-            var p = h.scrollTop / (h.scrollHeight - h.clientHeight);
-            bar.style.width = (p * 100) + '%';
-            ticking = false;
-          });
-        }, { passive: true });
-      }
+<section class="sec pricing" id="pricing">
+  <div class="pricing-photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="display">Empieza<br/><span class="lime">gratis</span>.</h2>
+      <p class="lede">El coach paga por plazas y sus atletas entran gratis. Si entrenas por tu cuenta, eliges tu plan.</p>
+    </div>
 
-      document.querySelectorAll('[data-stagger]').forEach(function (g) {
-        g.querySelectorAll('.reveal').forEach(function (el, i) { el.style.transitionDelay = (i * 70) + 'ms'; });
-      });
+    <div class="price-group">
+      <h3>Para coaches</h3><p>Tus atletas no pagan: entran con tu link y la planificación les llega incluida.</p>
+      <div class="plans four">
+        <div class="plan glass glass-lg rv"><div class="name">3 atletas</div><div class="story">Empiezas aquí</div><div class="price">0 €</div><div class="alt">para siempre</div></div>
+        <div class="plan rec glass glass-lg rv"><div class="name lime">20 atletas</div><div class="story">Recomendado</div><div class="price">19,99 €<small>/mes</small></div><div class="alt">desde 1 € por atleta</div></div>
+        <div class="plan glass glass-lg rv"><div class="name">60 atletas</div><div class="story">Para un box</div><div class="price">39,99 €<small>/mes</small></div><div class="alt">desde 0,67 € por atleta</div></div>
+        <div class="plan glass glass-lg rv"><div class="name">200 atletas</div><div class="story">Para varios grupos</div><div class="price">79,99 €<small>/mes</small></div><div class="alt">desde 0,40 € por atleta</div></div>
+      </div>
+      <div class="cta-row"><a class="btn btn-lime" href="coaches.es.html">Ver Aura para coaches <span class="arrow">→</span></a><small>Precios con IVA. Se contratan desde la app. ¿Más de 200? Escríbenos.</small></div>
+    </div>
 
-      var animated = Array.prototype.slice.call(document.querySelectorAll('.reveal, .clip'));
+    <div class="price-group">
+      <h3>Para atletas</h3><p>Si tu coach usa Aura, su planificación te llega gratis.</p>
+      <div class="plans">
+        <div class="plan glass glass-lg rv">
+          <div class="name">Free</div><div class="story">Registra, guarda y comparte</div>
+          <div class="price">0 €</div><div class="alt">para siempre</div>
+          <ul><li>Registro e historial ilimitado</li><li>Recibe los WODs de tu coach</li><li>Importación por foto (8/mes)</li><li>La Pizarra y share cards</li><li>PRs y tonelaje</li></ul>
+          <a class="btn btn-line" href="#download">Empezar gratis</a>
+        </div>
+        <div class="plan pro glass glass-lg rv">
+          <div class="name lime">Plus</div><div class="story">Tu plan hasta la competición</div>
+          <div class="price">4,99 €<small>/mes</small></div><div class="alt">o 34,99 €/año</div>
+          <ul><li>Plan IA hasta tu competición, en bloques de 4 semanas</li><li>Insights IA de cada sesión</li><li>80 importaciones y 80 workouts IA/mes</li><li>Todo lo de Free</li></ul>
+          <a class="btn btn-lime" href="#download">Elegir Plus</a>
+        </div>
+        <div class="plan glass glass-lg rv">
+          <div class="name">Pro</div><div class="story">Tu plan se adapta cada semana</div>
+          <div class="price">12,99 €<small>/mes</small></div><div class="alt">o 89,99 €/año · 7 días gratis</div>
+          <ul><li>Tu semana cambia según lo que registras</li><li>Cambia cualquier sesión con IA</li><li>150 importaciones y 150 workouts IA/mes</li><li>Todo lo de Plus</li></ul>
+          <a class="btn btn-line" href="#download">Probar 7 días</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-      if (reduce) {
-        animated.forEach(function (el) { el.classList.add('in'); });
-      } else {
-        var check = function () {
-          var vh = window.innerHeight;
-          animated = animated.filter(function (el) {
-            if (el.getBoundingClientRect().top < vh * 0.88) { el.classList.add('in'); return false; }
-            return true;
-          });
-        };
-        check();
-        var q = false;
-        window.addEventListener('scroll', function () { if (q) return; q = true; requestAnimationFrame(function () { check(); q = false; }); }, { passive: true });
-        window.addEventListener('resize', check);
-      }
+<section class="final" id="download">
+  <div class="wrap rv">
+    <h2 class="display">Tu próxima<br/><span class="lime">semana</span>.</h2>
+    <p>Gratis en Android y iOS. Si eres coach, hasta 3 atletas sin pagar.</p>
+    <div class="stores">
+      <a class="store glass" href="https://play.google.com/store/apps/details?id=com.pampa.aura" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.6 2.2c-.3.2-.5.6-.5 1.1v17.4c0 .5.2.9.5 1.1l9.3-9.8L3.6 2.2z" fill="#4285F4"/><path d="M16.5 8.6 12.9 12l3.6 3.4 4.3-2.4c.7-.4.7-1.6 0-2L16.5 8.6z" fill="#FBBC04"/><path d="M3.6 2.2 12.9 12l3.6-3.4L5.1 2.4c-.6-.3-1.1-.4-1.5-.2z" fill="#34A853"/><path d="M3.6 21.8c.4.2.9.1 1.5-.2l11.4-6.2L12.9 12 3.6 21.8z" fill="#EA4335"/></svg><span><small>Descarga en</small><b>Google Play</b></span></a>
+      <a class="store glass" href="https://apps.apple.com/us/app/aura-ai-training-coach/id6773849897" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="#F2F2F0"><path d="M17.05 12.04c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.25-.86-1.67.03-3.21.97-4.07 2.46-1.73 3-.44 7.46 1.25 9.9.82 1.2 1.8 2.54 3.08 2.49 1.24-.05 1.71-.8 3.21-.8 1.5 0 1.92.8 3.23.78 1.33-.03 2.18-1.22 3-2.42.94-1.39 1.33-2.73 1.35-2.8-.03-.01-2.59-1-2.62-3.93zM14.6 4.8c.69-.83 1.15-1.99 1.02-3.14-.99.04-2.18.66-2.89 1.49-.64.73-1.2 1.9-1.05 3.02 1.1.09 2.23-.56 2.92-1.37z"/></svg><span><small>Descarga en la</small><b>App Store</b></span></a>
+    </div>
+  </div>
+</section>
 
-      /* ---- Coach line typewriter ---- */
-      var tw = document.querySelector('[data-typewriter]');
-      if (tw) {
-        var lines = [
-          "Hoy has subido +5 kg en Power Clean. PR limpio.",
-          "Semana de descarga. Baja el volumen, confía.",
-          "Llevas 3 sesiones esta semana. Vas fino."
-        ];
-        if (reduce) {
-          tw.textContent = lines[0];
-        } else {
-          var li = 0, ci = 0, deleting = false;
-          function tick() {
-            var line = lines[li];
-            tw.textContent = line.slice(0, ci);
-            if (!deleting) {
-              if (ci < line.length) { ci++; setTimeout(tick, 38); }
-              else { deleting = true; setTimeout(tick, 2200); }
-            } else {
-              if (ci > 0) { ci--; setTimeout(tick, 18); }
-              else { deleting = false; li = (li + 1) % lines.length; setTimeout(tick, 350); }
-            }
-          }
-          setTimeout(tick, 600);
-        }
-      }
+<footer>
+  <div class="wrap">
+    <span>© 2026 PAMPA ITER SL</span>
+    <div class="fl"><a href="coaches.es.html">Coaches</a><a href="terms.es.html">Términos</a><a href="privacy.es.html">Privacidad</a><a href="support.es.html">Soporte</a><a href="legal.es.html">Aviso legal</a><a href="mailto:info@pampaiter.com">Contacto</a></div>
+  </div>
+</footer>
 
-      /* ---- Hero phone tilt ---- */
-      var tilt = document.querySelector('[data-tilt]');
-      if (tilt && !reduce && window.matchMedia('(pointer:fine)').matches) {
-        var wrap = tilt.closest('.tilt-wrap');
-        wrap.addEventListener('pointermove', function (e) {
-          var r = wrap.getBoundingClientRect();
-          var x = (e.clientX - r.left) / r.width - 0.5;
-          var y = (e.clientY - r.top) / r.height - 0.5;
-          tilt.style.transform = 'rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg)';
+<script>
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Nav turns more solid once the page scrolls.
+    var nav = document.querySelector('nav');
+    var onScroll = function () { nav.classList.toggle('scrolled', window.scrollY > 40); };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Count each big number the first time it comes into view; the static number stays if this never runs.
+    var counters = document.querySelectorAll('[data-count]');
+    if (!reduce && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          var el = en.target, to = +el.dataset.count, from = +(el.dataset.from || 0), t0 = performance.now(), dur = 1400;
+          (function step(now) {
+            var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+            el.textContent = Math.round(from + (to - from) * e);
+            if (p < 1) requestAnimationFrame(step);
+          })(t0);
         });
-        wrap.addEventListener('pointerleave', function () { tilt.style.transform = 'rotateY(0) rotateX(0)'; });
-      }
-    })();
-  </script>
+      }, { threshold: 0.6 });
+      counters.forEach(function (c) { io.observe(c); });
+    }
+
+    // Phone hero: the switch picks a path; until someone touches it, it alternates on its own.
+    var mob = document.querySelector('.mob');
+    if (mob) {
+      var touched = false;
+      var pick = function (k) {
+        mob.dataset.pick = k;
+        mob.querySelectorAll('[role=radio]').forEach(function (r) { r.setAttribute('aria-checked', r.dataset.pick === k); });
+      };
+      mob.querySelectorAll('[role=radio]').forEach(function (r) {
+        r.addEventListener('click', function () { touched = true; pick(r.dataset.pick); });
+      });
+      if (!reduce) setInterval(function () {
+        if (!touched && mob.offsetParent && window.scrollY < 400) pick(mob.dataset.pick === 'coach' ? 'ai' : 'coach');
+      }, 4200);
+    }
+    // Week strip: sticks under the nav while the four moments scroll by, lights up the one you are in,
+    // and fades out as the story ends instead of sliding away under the nav.
+    var week = document.querySelector('.week'), story = document.querySelector('.story');
+    if (week && story) {
+      var links = Array.prototype.slice.call(week.querySelectorAll('.strip a'));
+      var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      var tick = function () {
+        var top = parseFloat(getComputedStyle(week).top) || 0, r = week.getBoundingClientRect();
+        week.classList.toggle('stuck', r.top <= top + 1);
+        week.classList.toggle('leaving', story.getBoundingClientRect().bottom < top + r.height + 120);
+        var line = innerHeight * 0.45, cur = -1;
+        secs.forEach(function (sec, i) { if (sec && sec.getBoundingClientRect().top <= line) cur = i; });
+        links.forEach(function (a, i) { a.classList.toggle('on', i === cur); });
+      };
+      tick();
+      window.addEventListener('scroll', tick, { passive: true });
+      window.addEventListener('resize', tick);
+    }
+  })();
+</script>
 </body>
 </html>

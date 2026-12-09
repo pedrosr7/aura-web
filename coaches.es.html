@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aura para coaches: programa la semana y les llega a su móvil</title>
   <meta name="description" content="Aura para coaches de CrossFit e híbrido: invita a tu equipo con un link, programa la semana por grupos o 1:1 y tus atletas la entrenan con su reloj y sus cargas. Tú ves cómo cayó." />
 
@@ -10,7 +10,7 @@
   <link rel="alternate" hreflang="en" href="https://aura.pampaiter.com/coaches.html" />
   <link rel="alternate" hreflang="es" href="https://aura.pampaiter.com/coaches.es.html" />
   <link rel="alternate" hreflang="x-default" href="https://aura.pampaiter.com/coaches.html" />
-  <meta name="theme-color" content="#0E0E0E" />
+  <meta name="theme-color" content="#0A0A0B" />
 
   <meta property="og:title" content="Aura para coaches" />
   <meta property="og:description" content="Invita a tu equipo con un link, programa la semana y mira cómo cayó. Para coaches de CrossFit e híbrido." />
@@ -34,101 +34,363 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Apple devices use the system font (SF Pro); Inter is the fallback everywhere else. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 
   <script defer src="https://cloud.umami.is/script.js" data-website-id="bbfd7f0a-7fe1-4748-8c72-d5ef482467a9" data-domains="aura.pampaiter.com" data-do-not-track="true"></script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bg:'#0E0E0E', surface:'#1A1A1A', surface2:'#242424', border:'#2A2A2A',
-            primary:'#CCFF00', secondary:'#00E0FF', ink:'#ECECEC', ink2:'#9A9A9A',
-            ink3:'#7C7C7C', success:'#00FF66',
-          },
-          fontFamily: {
-            sans: ['-apple-system','BlinkMacSystemFont','"Segoe UI"','Roboto','"Helvetica Neue"','Arial','sans-serif'],
-            mono: ['"JetBrains Mono"','ui-monospace','monospace'],
-          },
-        },
-      },
-    };
-  </script>
 
   <style>
-    /* --h1-fit: the longest headline line in mono characters, so each line fits on one row at any width. */
-    :root { color-scheme: dark; --h1-fit: 11.4; --ease: cubic-bezier(.2,.7,.2,1); }
-    html { scroll-behavior: smooth; }
-    body { background:#0E0E0E; }
-    section[id] { scroll-margin-top:84px; }
-    .label { font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:.22em; font-weight:600; }
-    .wrap { max-width:1120px; margin:0 auto; padding:0 20px; }
-    .narrow { max-width:720px; }
-    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#9A9A9A; }
-    .h1, .h2 { font-family:'JetBrains Mono',monospace; font-weight:800; color:#ECECEC; }
-    .h1 { margin-top:18px; font-size:clamp(22px, calc((100vw - 40px) / var(--h1-fit)), 76px); line-height:1.08; letter-spacing:-.02em; }
-    .h1 > span { display:block; }
-    .h2 { margin-top:14px; font-size:clamp(24px, 3.6vw, 44px); line-height:1.15; letter-spacing:-.015em; }
-    .lede { margin:20px auto 0; max-width:32ch; font-size:clamp(17px, 1.5vw, 20px); line-height:1.5; color:#9A9A9A; }
-    .fine { margin-top:14px; font-size:14px; color:#9A9A9A; }
-    .micro { margin-top:8px; font-size:12px; color:#7C7C7C; }
-    .u { color:#ECECEC; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#5A5A5A; }
-    .u:hover { text-decoration-color:#ECECEC; }
+  :root {
+    --bg:#0A0A0B; --bg2:#141416; --ink:#F5F5F7; --ink2:#A1A1A6; --ink3:#6E6E73;
+    --line:rgba(255,255,255,.08); --lime:#CCFF00; --chalk:#ECECE4;
+    --text:-apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    --display:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+    --mono:"JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    --ease:cubic-bezier(.22, 1, .36, 1);
+    /* spring with a small overshoot, for hover lifts */
+    --spring:linear(0, .006, .025 2.8%, .101 6.1%, .539 18.9%, .721 25.3%, .849 31.5%, .937 38.1%, .968 41.8%, .991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+    color-scheme:dark;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  html { overflow-x:clip; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--text); font-size:17px; line-height:1.5; letter-spacing:-.011em; -webkit-font-smoothing:antialiased; overflow-x:clip; }
+  img { display:block; max-width:100%; }
+  a { color:inherit; text-decoration:none; }
+  ::selection { background:var(--lime); color:#0A0A0B; }
+  :focus-visible { outline:2px solid var(--lime); outline-offset:3px; }
+  .wrap { max-width:1240px; margin:0 auto; padding-left:max(20px, env(safe-area-inset-left)); padding-right:max(20px, env(safe-area-inset-right)); }
+  .display { font-family:var(--display); font-weight:700; line-height:1.02; letter-spacing:-.035em; margin:0; text-wrap:balance; }
+  .label { font-size:13px; font-weight:600; letter-spacing:.02em; color:var(--ink2); }
+  .lime { color:var(--lime); }
 
-    .web { padding:24px 0 72px; text-align:center; }
-    .web .lede { max-width:46ch; }
-    .web-shot { display:block; width:100%; max-width:960px; height:auto; margin:36px auto 0; border-radius:20px; border:1px solid #2C2C2E; box-shadow:0 40px 80px -30px rgba(0,0,0,.9); }
-    .alt-link { display:inline-block; margin-top:18px; font-size:15px; color:#9A9A9A; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#5A5A5A; transition:color .2s, text-decoration-color .2s; }
-    .alt-link:hover { color:#ECECEC; text-decoration-color:#ECECEC; }
+  /* ---------- glass, the way apple.com does it ----------
+     Only on things that float over photos. A fairly opaque dark tint, a 20px blur
+     and a hairline ring. No rims, sheens or glows. Content cards are solid. */
+  .glass {
+    background:rgba(30,30,32,.72);
+    -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px);
+    border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);
+  }
+  .glass-lg { background:rgba(28,28,30,.66); }
+  .solid { background:#1C1C1E; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
 
-    .nav-wrap { position:fixed; top:0; left:0; right:0; z-index:50; padding:12px 16px 0; }
-    .nav { max-width:1120px; margin:0 auto; height:56px; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 10px 0 12px; border-radius:18px; border:1px solid rgba(255,255,255,.08); background:rgba(14,14,14,.72); -webkit-backdrop-filter:saturate(180%) blur(20px); backdrop-filter:saturate(180%) blur(20px); }
-    .nav-logo { display:flex; align-items:center; gap:10px; font-family:'JetBrains Mono',monospace; font-weight:800; font-size:15px; letter-spacing:.18em; }
-    .nav-logo span { display:none; }
-    .nav-links { display:none; gap:28px; font-size:14px; color:#9A9A9A; }
-    .nav-links a:hover, .lang a:hover { color:#ECECEC; }
-    .nav-end { display:flex; align-items:center; gap:14px; }
-    .lang { display:flex; gap:6px; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.2em; color:#7C7C7C; }
-    .lang [aria-current] { color:#ECECEC; }
-    /* One neon thing per screen: the bar's button lights up only while no other start button is in view. */
-    .nav-cta { display:inline-flex; align-items:center; height:36px; padding:0 16px; border-radius:999px; border:1px solid #3A3A3A; color:#ECECEC; font-size:14px; font-weight:600; white-space:nowrap; transition:background-color .25s, border-color .25s, color .25s, transform .1s ease-out; }
-    .nav-cta.is-lit { background:#CCFF00; border-color:#CCFF00; color:#0E0E0E; }
-    @media (min-width:420px) { .nav-logo span { display:inline; } }
-    @media (min-width:768px) { .nav-links { display:flex; } }
-    @media (prefers-reduced-transparency: reduce) { .nav { background:#121212; -webkit-backdrop-filter:none; backdrop-filter:none; } }
-    /* Over the light sections the bar turns to light glass, so it never reads as a muddy grey. */
-    .nav { transition:background-color .25s, border-color .25s; }
-    .nav-logo img, .nav-logo span, .nav-links a, .lang { transition:color .25s, filter .25s; }
-    .on-light .nav { background:rgba(255,255,255,.72); border-color:rgba(0,0,0,.08); }
-    .on-light .nav-logo { color:#1D1D1F; }
-    .on-light .nav-logo img { filter:invert(1); }
-    .on-light .nav-links { color:#6E6E73; }
-    .on-light .nav-links a:hover, .on-light .lang a:hover, .on-light .lang [aria-current] { color:#1D1D1F; }
-    .on-light .lang { color:#6E6E73; }
-    .on-light .nav-cta { color:#1D1D1F; border-color:#C7C7CC; }
-    .on-light .nav-cta.is-lit { background:#0E0E0E; border-color:#0E0E0E; color:#CCFF00; }
-    @media (prefers-reduced-transparency: reduce) { .on-light .nav { background:#FFFFFF; } }
+  /* ---------- nav ---------- */
+  nav { position:fixed; top:max(12px, env(safe-area-inset-top)); left:0; right:0; z-index:50; padding:0 max(12px, env(safe-area-inset-left)); animation:drop .9s var(--ease) both .1s; }
+  nav .bar { max-width:1100px; margin:0 auto; height:60px; display:flex; align-items:center; justify-content:space-between; padding:0 8px 0 20px; border-radius:18px; transition:height .5s var(--ease), background .4s; }
+  nav.scrolled .bar { height:54px; background:rgba(22,22,24,.82); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.18em; font-size:14px; }
+  .brand img { width:26px; height:26px; }
+  .links { display:flex; gap:4px; font-size:14px; color:var(--ink2); }
+  .links a { padding:8px 14px; border-radius:999px; transition:color .2s, background .2s; }
+  .links a:hover { color:var(--ink); background:rgba(255,255,255,.08); }
+  .nav-right { display:flex; align-items:center; gap:14px; }
+  .lang { font-size:13px; font-weight:600; color:var(--ink3); }
+  .lang a { color:var(--ink2); }
+  .lang a:hover { color:var(--ink); }
 
-    .cta { display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:30px; padding:0 30px; border-radius:999px; background:#CCFF00; color:#0E0E0E; font-size:17px; font-weight:600; transition:background-color .2s, transform .1s ease-out; }
-    .cta:hover { background:#d6ff26; }
-    .cta:active, .nav-cta:active, .pp:active, .store:active { transform:scale(.97); }
+  /* ---------- buttons ---------- */
+  .btn { position:relative; isolation:isolate; display:inline-flex; align-items:center; justify-content:center; gap:10px; height:46px; padding:0 22px; border-radius:999px; font-weight:600; font-size:15px; overflow:hidden; transition:transform .6s var(--spring), box-shadow .3s; }
+  .btn:hover { transform:translateY(-2px); }
+  .btn:active { transform:scale(.96); transition-duration:.12s; }
+  .btn-lime { color:#0A0A0B; background:var(--lime); border:0; }
+  .btn-lime:hover { background:#D9FF3D; }
+  .btn .arrow { display:inline-grid; place-items:center; width:22px; height:22px; transition:transform .5s var(--spring); }
+  .btn:hover .arrow { transform:translateX(4px); }
+  .btn-line { box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); }
+  .btn-line:hover { background:rgba(255,255,255,.08); }
+  nav .btn { height:44px; padding:0 18px; font-size:14px; }
 
-    .hero { padding:clamp(128px, 18vh, 184px) 0 8px; text-align:center; }
+  .stores { display:flex; gap:12px; flex-wrap:wrap; }
+  .store { display:flex; align-items:center; gap:12px; height:58px; padding:0 22px 0 18px; border-radius:18px; transition:transform .6s var(--spring), border-color .3s; }
+  .store:hover { transform:translateY(-3px); border-color:rgba(255,255,255,.3); }
+  .store:active { transform:scale(.97); transition-duration:.12s; }
+  .store svg { flex:none; }
+  .store small { display:block; font-size:11px; color:var(--ink2); line-height:1.1; }
+  .store b { font-size:16px; font-weight:600; }
 
+  /* ---------- phone frame ---------- */
+  .phone { border-radius:46px; background:#050505; padding:7px; border:1px solid rgba(255,255,255,.14); box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 50px 90px -40px #000; }
+  .phone img { border-radius:39px; width:100%; }
+
+  /* ---------- hero ---------- */
+  .hero { position:relative; min-height:min(100svh, 920px); display:flex; align-items:flex-end; overflow:hidden; }
+  .hero-photo { position:absolute; inset:-6% 0; background:url('assets/photos/hero.jpg') center 35%/cover; filter:grayscale(1) contrast(1.15) brightness(.55); animation:settle 2.6s var(--ease) both; }
+  .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,11,.5) 0%, rgba(10,10,11,0) 30%, rgba(10,10,11,.25) 60%, #0A0A0B 100%); }
+  .hero .wrap { position:relative; z-index:2; width:100%; display:grid; grid-template-columns:1fr 300px; gap:56px; align-items:end; padding-top:120px; padding-bottom:120px; }
+  .hero h1 { font-size:clamp(60px, 9.6vw, 150px); font-weight:800; line-height:.94; letter-spacing:-.045em; }
+  .hero h1 > span { display:block; animation:rise 1s var(--ease) both; }
+  .hero h1 > span:nth-child(1) { animation-delay:.15s; }
+  .hero h1 > span:nth-child(2) { animation-delay:.27s; }
+  .hero h1 .lime { background:linear-gradient(100deg, #CCFF00 35%, #F6FFC2 50%, #CCFF00 65%) 0 0/250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 2.4s var(--ease) both .9s; }
+  .hero-foot { display:grid; grid-template-columns:minmax(0, 440px) auto; gap:40px; align-items:end; margin-top:36px; animation:rise 1s var(--ease) both .45s; }
+  .hero-foot > p { margin:0; color:var(--ink2); font-size:19px; line-height:1.45; }
+  .free { margin:12px 0 0 4px; font-size:13px; color:var(--ink3); }
+  .hero .phone { max-width:290px; justify-self:end; box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 50px 120px -40px rgba(204,255,0,.35), 0 40px 80px -30px #000; animation:phoneIn 1.3s var(--ease) both .55s; }
+
+  /* ---------- facts (glass strip over the hero) ---------- */
+  .facts { position:relative; z-index:3; margin-top:-64px; }
+  .facts .strip { display:grid; grid-template-columns:repeat(4, 1fr); border-radius:28px; animation:rise 1s var(--ease) both .7s; }
+  .facts .strip > div { padding:26px 28px; border-right:1px solid var(--line); }
+  .facts .strip > div:last-child { border-right:0; }
+  .facts b { display:block; font-family:var(--display); font-weight:700; font-size:30px; letter-spacing:-.03em; line-height:1.1; }
+  .facts span { color:var(--ink2); font-size:15px; }
+
+  /* ---------- sections ---------- */
+  section { position:relative; }
+  .sec { padding:150px 0; }
+  .sec h2 { font-size:clamp(46px, 6.2vw, 92px); }
+  .lede { font-size:21px; line-height:1.45; color:var(--ink2); max-width:540px; margin:28px 0 0; }
+  .note { font-size:16px; color:var(--ink3); max-width:540px; margin:18px 0 0; }
+  .note strong { color:var(--ink); font-weight:600; }
+
+  /* import: board -> phone */
+  .import { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+  .board-to-app { display:grid; grid-template-columns:1fr 64px 260px; align-items:center; }
+  .board { background:var(--chalk); color:#1b1b1b; padding:30px 28px; border-radius:6px; font-family:var(--mono); rotate:-3deg; box-shadow:0 40px 70px -30px #000, inset 0 0 40px rgba(0,0,0,.06); }
+  .board .d { font-size:11px; color:#777; letter-spacing:.1em; }
+  .board .t { font-family:var(--display); font-weight:800; font-size:34px; letter-spacing:-.03em; line-height:1; margin:8px 0 14px; }
+  .board .l { font-size:15px; line-height:1.75; }
+  .board .l s { color:#999; }
+  .board .cap { margin-top:14px; font-size:11px; color:#777; }
+  .flow { display:grid; place-items:center; color:var(--lime); font-size:26px; }
+  .flow span { animation:nudge 1.8s var(--ease) infinite; }
+
+  /* progress band */
+  .band { position:relative; min-height:700px; overflow:hidden; display:flex; align-items:center; }
+  .band-photo { position:absolute; inset:-14% 0; background:url('assets/photos/lift.jpg') center 60%/cover; filter:grayscale(1) contrast(1.1) brightness(.45); }
+  .band::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, #0A0A0B 0%, rgba(10,10,11,.8) 38%, rgba(10,10,11,.05) 78%), linear-gradient(180deg, #0A0A0B 0%, transparent 18%, transparent 82%, #0A0A0B 100%); }
+  .band .wrap { position:relative; z-index:2; width:100%; display:grid; grid-template-columns:1fr 400px; gap:60px; align-items:center; padding-top:130px; padding-bottom:130px; }
+  .band h2 { font-size:clamp(46px, 6.2vw, 92px); }
+  .pr { padding:30px; border-radius:30px; }
+  .pr .num { font-family:var(--display); font-weight:800; font-size:128px; line-height:.9; letter-spacing:-.05em; margin-top:10px; font-variant-numeric:tabular-nums; }
+  .pr .num small { font-size:32px; color:var(--ink2); letter-spacing:-.02em; font-weight:600; }
+  .pr .delta { display:inline-block; margin-top:14px; padding:6px 12px; border-radius:999px; background:rgba(204,255,0,.14); color:var(--lime); font-weight:600; font-size:14px; }
+  .pr svg { margin-top:24px; width:100%; height:74px; overflow:visible; }
+  .pr .axis { display:flex; justify-content:space-between; font-size:12px; color:var(--ink3); }
+  .coachline { margin-top:22px; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,.07); }
+  .coachline p { margin:6px 0 0; font-size:17px; color:var(--ink); }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:32px; }
+  .tags span { padding:7px 14px; font-size:14px; font-weight:500; border-radius:999px; color:var(--ink); box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
+
+  /* leaderboard */
+  .lb { display:grid; grid-template-columns:1fr 300px; gap:80px; align-items:start; }
+  .rows { margin-top:48px; display:grid; gap:8px; }
+  .row { display:grid; grid-template-columns:48px 1fr auto; align-items:center; padding:16px 22px; border-radius:18px; background:#1C1C1E; border:0; font-family:var(--display); font-weight:700; font-size:clamp(22px, 2.6vw, 34px); letter-spacing:-.025em; transition:background .3s, transform .6s var(--spring); }
+  .row:hover { background:#2C2C2E; transform:translateX(6px); }
+  .row .pos { font-size:14px; font-weight:600; color:var(--ink3); letter-spacing:0; font-variant-numeric:tabular-nums; }
+  .row .time { font-variant-numeric:tabular-nums; font-weight:600; }
+  .row.you { color:#0A0A0B; background:var(--lime); border-color:transparent; }
+  .row.you .pos { color:rgba(10,10,11,.55); }
+  .row .pr-tag { display:inline-block; font-family:var(--text); font-size:11px; font-weight:700; letter-spacing:.04em; background:rgba(204,255,0,.16); color:var(--lime); padding:3px 8px; border-radius:999px; margin-left:12px; vertical-align:middle; }
+
+  /* coaches */
+  .coach { display:grid; grid-template-columns:1fr 1fr; min-height:660px; }
+  .coach-photo { position:relative; overflow:hidden; }
+  .coach-photo .ph { position:absolute; inset:-12% 0; background:url('assets/photos/gym.jpg') center/cover; filter:grayscale(1) contrast(1.1) brightness(.6); }
+  .coach-photo::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 60%, #0A0A0B 100%); }
+  .coach-body { padding:120px 64px; }
+  .coach-body h2 { font-size:clamp(42px, 4.6vw, 70px); margin-top:14px; }
+  .steps { margin:40px 0 0; padding:0; list-style:none; display:grid; gap:10px; counter-reset:s; }
+  .steps li { display:grid; grid-template-columns:36px 200px 1fr; gap:14px; align-items:center; padding:14px 18px; border-radius:18px; background:#1C1C1E; counter-increment:s; }
+  .steps li::before { content:counter(s); display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(204,255,0,.14); color:var(--lime); font-weight:700; font-size:14px; }
+  .steps b { font-weight:600; }
+  .steps span { color:var(--ink2); font-size:15px; }
+  .next { margin-top:32px; padding:16px 20px; border-radius:18px; color:var(--ink2); max-width:540px; font-size:16px; }
+  .next strong { color:var(--ink); font-weight:600; }
+
+  /* showcase */
+  .show { display:grid; grid-template-columns:repeat(5, 1fr); gap:24px; margin-top:80px; align-items:end; perspective:1400px; }
+  .show figure { margin:0; transition:transform .7s var(--spring); }
+  .show figure:hover { transform:translateY(-14px); }
+  .show figcaption { margin-top:16px; text-align:center; font-size:14px; font-weight:500; color:var(--ink2); }
+  .show figure:nth-child(3) { margin-bottom:40px; }
+
+  /* pricing over a blurred photo, so the glass has something to bend */
+  .pricing { overflow:hidden; }
+  .pricing-photo { position:absolute; inset:-12% 0; background:url('assets/photos/box.jpg') center/cover; filter:grayscale(1) brightness(.35) contrast(1.1); }
+  .pricing::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg, #0A0A0B 0%, rgba(10,10,11,.35) 30%, rgba(10,10,11,.35) 70%, #0A0A0B 100%); }
+  .pricing .wrap { position:relative; z-index:2; }
+  .plans { display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-top:64px; }
+  .plan { padding:34px 30px 32px; border-radius:30px; display:flex; flex-direction:column; transition:transform .7s var(--spring); }
+  .plan:hover { transform:translateY(-6px); }
+  .plan.pro { box-shadow:inset 0 0 0 1.5px var(--lime); }
+  .plan .name { font-family:var(--display); font-weight:700; font-size:32px; letter-spacing:-.03em; line-height:1; }
+  .plan .story { color:var(--ink2); margin-top:8px; font-size:15px; }
+  .plan .price { font-family:var(--display); font-weight:700; font-size:58px; line-height:1; letter-spacing:-.045em; margin-top:28px; }
+  .plan .price small { font-size:18px; color:var(--ink2); letter-spacing:-.01em; font-weight:500; }
+  .plan .alt { font-size:13px; color:var(--ink3); margin-top:8px; min-height:20px; }
+  .plan ul { list-style:none; padding:0; margin:26px 0 30px; flex:1; }
+  .plan li { padding:9px 0 9px 28px; font-size:15px; position:relative; }
+  .plan li::before { content:""; position:absolute; left:0; top:13px; width:16px; height:16px; border-radius:50%; background:rgba(204,255,0,.16) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CCFF00' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/10px no-repeat; }
+  .plan .btn { width:100%; }
+
+  /* final */
+  .final { padding:170px 0 130px; text-align:center; }
+  .final h2 { font-size:clamp(64px, 11vw, 180px); font-weight:800; letter-spacing:-.05em; line-height:.95; }
+  .final p { color:var(--ink2); font-size:19px; margin:24px 0 0; }
+  .final .stores { margin-top:40px; justify-content:center; }
+  footer { border-top:1px solid var(--line); padding:40px 0; color:var(--ink3); font-size:14px; }
+  footer .wrap { display:flex; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+  footer .fl { display:flex; gap:22px; flex-wrap:wrap; }
+  footer a:hover { color:var(--ink); }
+
+  /* ---------- motion ---------- */
+  @keyframes drop { from { opacity:0; translate:0 -24px; scale:.96; filter:blur(8px); } }
+  @keyframes rise { from { opacity:0; translate:0 48px; filter:blur(14px); } }
+  @keyframes settle { from { scale:1.14; filter:grayscale(1) contrast(1.15) brightness(.2); } }
+  @keyframes phoneIn { from { opacity:0; translate:0 120px; rotate:6deg; scale:.92; } }
+  @keyframes shine { from { background-position:100% 0; } to { background-position:0 0; } }
+  @keyframes nudge { 0%, 100% { translate:0 0; } 50% { translate:8px 0; } }
+
+  @supports (animation-timeline: view()) {
+    .rv { animation:rv linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+    @keyframes rv { from { opacity:0; translate:0 60px; scale:.97; filter:blur(8px); } }
+    .board { animation:boardIn linear both; animation-timeline:view(); animation-range:entry 10% cover 40%; }
+    @keyframes boardIn { from { opacity:0; rotate:-12deg; translate:-60px 40px; } }
+    .row { animation:rowIn linear both; animation-timeline:view(); animation-range:entry 0% entry 90%; }
+    @keyframes rowIn { from { opacity:0; translate:-40px 0; } }
+    .band-photo, .coach-photo .ph, .pricing-photo { animation:par linear both; animation-timeline:view(); animation-range:cover; }
+    @keyframes par { from { translate:0 -9%; } to { translate:0 9%; } }
+    .hero-photo { animation:settle 2.6s var(--ease) both, heroPar linear both; animation-timeline:auto, scroll(root); animation-range:normal, 0 100vh; }
+    @keyframes heroPar { to { translate:0 14%; } }
+    .pr svg { animation:draw linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; }
+    @keyframes draw { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+    .show figure { animation:fan linear both; animation-timeline:view(); animation-range:entry 0% cover 35%; }
+    .show figure:nth-child(1) { --r:-8deg; --x:80px; }
+    .show figure:nth-child(2) { --r:-4deg; --x:40px; }
+    .show figure:nth-child(4) { --r:4deg; --x:-40px; }
+    .show figure:nth-child(5) { --r:8deg; --x:-80px; }
+    @keyframes fan { from { opacity:0; translate:var(--x, 0) 120px; rotate:var(--r, 0deg); } }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass { background:#1C1C1E; -webkit-backdrop-filter:none; backdrop-filter:none; }
+  }
+
+  /* ---------- small screens ---------- */
+  .hero .wrap > *, .import > *, .band .wrap > *, .lb > *, .board-to-app > *, .coach > * { min-width:0; }
+  @media (max-width: 900px) {
+    .links { display:none; }
+    nav .bar { padding:0 6px 0 16px; height:56px; }
+    nav .btn { height:42px; padding:0 16px; }
+    .hero { min-height:0; }
+    .hero .wrap { padding-top:120px; padding-bottom:110px; gap:44px; grid-template-columns:1fr; }
+    .hero h1 { font-size:clamp(52px, 16vw, 100px); }
+    .hero .phone { justify-self:center; max-width:250px; }
+    .hero-foot { grid-template-columns:1fr; gap:28px; }
+    .facts .strip { grid-template-columns:1fr 1fr; }
+    .facts .strip > div { padding:20px; border-right:0; }
+    .facts .strip > div:nth-child(odd) { border-right:1px solid var(--line); }
+    .facts .strip > div:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+    .facts b { font-size:24px; }
+    .import, .band .wrap, .lb, .coach { grid-template-columns:1fr; }
+    .board-to-app { grid-template-columns:1fr; gap:28px; }
+    .board-to-app .phone { max-width:240px; justify-self:center; }
+    .flow span { display:inline-block; rotate:90deg; }
+    .lb .phone { max-width:260px; justify-self:center; }
+    .pr .num { font-size:96px; }
+    .row { padding:14px 16px; grid-template-columns:36px 1fr auto; }
+    .coach-photo { min-height:340px; }
+    .coach-photo::after { background:linear-gradient(180deg, transparent 55%, #0A0A0B 100%); }
+    .coach-body { padding:56px 20px 96px; }
+    .coach-body h2 { font-size:clamp(36px, 10.5vw, 56px); }
+    .steps li { grid-template-columns:36px 1fr; }
+    .steps li span { grid-column:2; }
+    .show { grid-template-columns:1fr 1fr; }
+    .show figure:nth-child(n) { --x:0px; }
+    .show figure:nth-child(3) { margin-bottom:0; }
+    .plans { grid-template-columns:1fr; }
+    .sec { padding:100px 0; }
+  }
+
+  /* ---------- two doors (hero) ---------- */
+  .hero h1 { font-size:clamp(56px, 8.6vw, 132px); }
+  .hero-sub { margin:26px 0 0; color:var(--ink2); font-size:19px; line-height:1.45; max-width:560px; animation:rise 1s var(--ease) both .4s; }
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px; max-width:720px; animation:rise 1s var(--ease) both .55s; }
+  .door { display:flex; flex-direction:column; gap:4px; padding:20px 22px; border-radius:22px; transition:transform .6s var(--spring), background .3s; }
+  .door:hover { transform:translateY(-3px); }
+  .door:active { transform:scale(.98); transition-duration:.12s; }
+  .door .k { font-size:13px; font-weight:600; color:var(--lime); }
+  .door b { font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:-.025em; line-height:1.15; }
+  .door span { color:var(--ink2); font-size:15px; line-height:1.4; }
+  .door .go { margin-top:10px; font-weight:600; font-size:14px; color:var(--ink); }
+  .door.primary { background:var(--lime); color:#0A0A0B; }
+  .door.primary:hover { background:#D9FF3D; }
+  .door.primary .k, .door.primary span { color:rgba(10,10,11,.66); }
+  .door.primary .go { color:#0A0A0B; }
+
+  /* ---------- coach: from the computer ---------- */
+  .desk { position:relative; margin-top:72px; }
+  .screen { border-radius:18px; overflow:hidden; background:#111; box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 60px 120px -40px #000; }
+  .screen img { width:100%; height:auto; display:block; }
+  .desk .phone { position:absolute; right:-12px; bottom:-48px; width:230px; }
+  .feats { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; margin-top:96px; }
+  .feat { padding:26px 26px 28px; border-radius:24px; }
+  .feat .k { font-size:13px; font-weight:600; color:var(--lime); }
+  .feat b { display:block; font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:-.025em; margin-top:8px; line-height:1.2; }
+  .feat p { margin:10px 0 0; color:var(--ink2); font-size:15px; }
+  .cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:32px; }
+  .cta-row small { color:var(--ink3); font-size:14px; }
+
+  /* ---------- competition card ---------- */
+  .comp { padding:30px; border-radius:30px; }
+  .comp .num { font-family:var(--display); font-weight:800; font-size:128px; line-height:.9; letter-spacing:-.05em; margin-top:10px; font-variant-numeric:tabular-nums; }
+  .comp .num small { font-size:28px; color:var(--ink2); letter-spacing:-.02em; font-weight:600; }
+  .phases { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:26px; }
+  .phases i { height:10px; border-radius:999px; background:rgba(255,255,255,.12); }
+  .phases i.on { background:var(--lime); }
+  .phase-names { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:8px; font-size:12px; color:var(--ink3); }
+  .phase-names span:first-child { color:var(--lime); font-weight:600; }
+  .weeks { margin-top:22px; padding:16px 18px; border-radius:16px; background:rgba(255,255,255,.07); }
+  .weeks p { margin:6px 0 0; font-size:16px; color:var(--ink); }
+  .comp-note { margin-top:18px; font-size:15px; color:var(--ink2); }
+  .comp-note strong { color:var(--ink); font-weight:600; }
+
+  /* ---------- athlete ---------- */
+  .athlete { display:grid; grid-template-columns:1fr 400px; gap:80px; align-items:start; }
+  .rows.mini { margin-top:36px; }
+  .rows.mini .row { font-size:clamp(20px, 2.2vw, 28px); padding:13px 20px; }
+
+  /* ---------- pricing in two ---------- */
+  .price-group { margin-top:72px; }
+  .price-group h3 { font-family:var(--display); font-size:26px; font-weight:700; letter-spacing:-.025em; margin:0; }
+  .price-group > p { color:var(--ink2); margin:8px 0 0; font-size:16px; }
+  .plans.four { grid-template-columns:repeat(4, 1fr); margin-top:28px; }
+  .plans.four .plan { padding:28px 26px; }
+  .plans.four .price { font-size:46px; margin-top:20px; }
+  .plans.four .name { font-size:24px; }
+  .plan.rec { box-shadow:inset 0 0 0 1.5px var(--lime); }
+  .final .doors { margin:40px auto 0; text-align:left; }
+
+  @media (max-width: 1100px) { .plans.four { grid-template-columns:1fr 1fr; } }
+  @media (max-width: 900px) {
+    .hero h1 { font-size:clamp(48px, 14vw, 96px); }
+    .doors { grid-template-columns:1fr; }
+    .desk .phone { position:static; width:200px; margin:-60px auto 0; }
+    .feats { grid-template-columns:1fr; margin-top:56px; }
+    .athlete { grid-template-columns:1fr; gap:48px; }
+    .comp .num { font-size:96px; }
+    .plans.four { grid-template-columns:1fr; }
+  }
+
+  /* ---------- the five-clip tour (kept from the previous page) ---------- */
     /* The phone is sized from the viewport height so the clip and its caption fit on one screen. */
-    .tour { padding:72px 0 72px; --phone-w:min(300px, max(190px, calc((100vh - 216px) * .4618 + 9px))); }
+    .tour { padding:120px 0 72px; --phone-w:min(300px, max(190px, calc((100vh - 216px) * .4618 + 9px))); }
     @supports (height:100svh) { .tour { --phone-w:min(300px, max(190px, calc((100svh - 216px) * .4618 + 9px))); } }
     .tour-grid { display:grid; grid-template-columns:minmax(0, 1fr); grid-template-areas:"stage" "list"; }
     .tour-head { text-align:center; }
     .tour-head .micro { margin-top:12px; }
     /* A graphite stage, so the dark phone stands out from the black page. */
-    .tour-panel { margin:28px -12px 0; padding:14px 12px 18px; border-radius:28px; background:#1A1A1C; }
+    .tour-panel { margin:28px -12px 0; padding:14px 12px 18px; border-radius:28px; background:#1C1C1E; }
     .stage { grid-area:stage; display:flex; flex-direction:column; align-items:center; }
-    .phone { width:var(--phone-w); padding:7px; border-radius:calc(var(--phone-w) * .14); background:#050505; border:1px solid #2A2A2A; box-shadow:0 2px 0 rgba(255,255,255,.04) inset, 0 40px 80px -30px rgba(0,0,0,.9); }
-    .screen { position:relative; aspect-ratio:750 / 1624; border-radius:calc(var(--phone-w) * .12); overflow:hidden; background:#161616; cursor:pointer; touch-action:pan-y; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
-    .screen video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .3s ease; pointer-events:none; }
-    .screen video.is-on { opacity:1; }
+    .tour .phone { width:var(--phone-w); padding:7px; border-radius:calc(var(--phone-w) * .14); background:#050505; border:1px solid #2A2A2A; box-shadow:0 2px 0 rgba(255,255,255,.04) inset, 0 40px 80px -30px rgba(0,0,0,.9); }
+    .tour .screen { position:relative; aspect-ratio:750 / 1624; border-radius:calc(var(--phone-w) * .12); overflow:hidden; background:#161616; box-shadow:none; cursor:pointer; touch-action:pan-y; -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; }
+    .tour .screen video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .3s ease; pointer-events:none; }
+    .tour .screen video.is-on { opacity:1; }
     .stage-ctrl { width:var(--phone-w); display:flex; align-items:center; gap:10px; margin-top:14px; }
     .segs { flex:1; display:flex; gap:4px; }
     .seg { flex:1; height:32px; padding:0; border:0; background:none; cursor:pointer; display:flex; align-items:center; }
@@ -142,11 +404,11 @@
     .chapter { grid-area:1 / 1; opacity:0; visibility:hidden; transition:opacity .3s ease, visibility .3s; }
     .chapter.is-on { opacity:1; visibility:visible; }
     .chapter-btn { display:block; width:100%; padding:0; border:0; background:none; color:inherit; text-align:inherit; pointer-events:none; }
-    .chapter-num { display:block; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#9A9A9A; }
-    .chapter-title { display:block; margin-top:6px; font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:800; line-height:1.25; letter-spacing:-.01em; color:#ECECEC; transition:color .2s; }
+    .chapter-num { display:block; font-size:13px; font-weight:600; color:var(--lime); }
+    .chapter-title { display:block; margin-top:6px; font-family:var(--display); font-size:22px; font-weight:700; line-height:1.2; letter-spacing:-.025em; color:#ECECEC; transition:color .2s; }
     .chapter-more, .chapter-bar { display:none; }
     @media (min-width:1024px) {
-      .tour { --phone-w:min(330px, max(240px, calc((100vh - 250px) * .4618 + 9px))); padding-top:104px; }
+      .tour { --phone-w:min(330px, max(240px, calc((100vh - 250px) * .4618 + 9px))); padding-top:140px; }
       .tour-grid { grid-template-columns:minmax(0, 1fr) auto; grid-template-areas:"list stage"; align-items:center; column-gap:88px; }
       .tour-head { text-align:left; }
       .tour-panel { margin:40px 0 0; padding:56px 64px; border-radius:36px; }
@@ -155,7 +417,7 @@
       .chapter, .chapter.is-on { position:relative; opacity:1; visibility:visible; transition:none; border-top:1px solid #2C2C2E; }
       .chapter:last-child { border-bottom:1px solid #2C2C2E; }
       .chapter-btn { padding:20px 0; cursor:pointer; pointer-events:auto; }
-      .chapter-title { font-size:22px; color:#7A7A7E; }
+      .chapter-title { font-size:26px; color:#6E6E73; }
       .chapter-btn:hover .chapter-title { color:#B5B5B5; }
       .chapter.is-on .chapter-title { color:#ECECEC; }
       .chapter-more { display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s var(--ease); }
@@ -166,282 +428,322 @@
       .chapter.is-on .chapter-bar::after { content:""; position:absolute; inset:0; background:#ECECEC; transform:scaleX(var(--p, 0)); transform-origin:left center; }
     }
 
-    .light { background:#F5F5F7; color:#1D1D1F; }
-    .light .eyebrow, .light .lede, .light .fine, .light .micro { color:#6E6E73; }
-    .light .h2 { color:#1D1D1F; }
-    .light .u { color:#1D1D1F; text-decoration-color:#AEAEB2; }
-    .light .u:hover { text-decoration-color:#1D1D1F; }
-    .light a:focus-visible, .light button:focus-visible, .light summary:focus-visible { outline-color:#1D1D1F; }
-    /* Neon would vanish on a light background, so there the button turns black with neon letters. */
-    .cta-ink { background:#0E0E0E; color:#CCFF00; }
-    .cta-ink:hover { background:#2A2A2C; }
-    .pricing { padding:96px 0 48px; text-align:center; }
-    .plans { max-width:560px; margin:36px auto 0; padding:0; list-style:none; text-align:left; border:1px solid #E5E5EA; border-radius:20px; background:#FFFFFF; overflow:hidden; }
-    .plan { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 20px; }
-    .plan + .plan { border-top:1px solid #E5E5EA; }
-    .plan-name { font-size:17px; font-weight:600; color:#1D1D1F; }
-    .plan-tag { margin-top:4px; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#6E6E73; }
-    .tag { display:inline-block; padding:3px 8px; border-radius:999px; background:#0E0E0E; color:#CCFF00; }
-    .plan-price { flex:none; text-align:right; }
-    .price { font-family:'JetBrains Mono',monospace; font-size:20px; font-weight:700; color:#1D1D1F; }
-    .per { font-size:13px; color:#6E6E73; }
-    .each { display:block; margin-top:3px; font-size:12px; color:#6E6E73; }
-    .plan-talk { font-size:15px; font-weight:600; color:#1D1D1F; white-space:nowrap; }
-    .plan-talk:hover { text-decoration:underline; text-underline-offset:3px; }
+  .tour-head { max-width:720px; }
+  .tour-head .micro { font-size:14px; color:var(--ink3); }
+  .tour .chapters { counter-reset:none; }
 
-    .tile { position:relative; background:#FFFFFF; border:1px solid #E5E5EA; border-radius:20px; }
-    details > summary { cursor:pointer; list-style:none; }
-    details > summary::-webkit-details-marker { display:none; }
-    details[open] .faq-plus { transform:rotate(45deg); }
-    .faq-plus { transition:transform .25s; }
+  /* ---------- coaches page bits ---------- */
+  .hero-ctas { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:32px; animation:rise 1s var(--ease) both .55s; }
+  .hero-ctas .btn { height:52px; padding:0 26px; font-size:16px; }
+  .fine { margin:16px 0 0; font-size:14px; color:var(--ink3); animation:rise 1s var(--ease) both .65s; }
+  .more { margin-top:16px; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 24px; border-radius:22px; }
+  .more b { font-size:17px; font-weight:600; }
+  .more a { font-weight:600; color:var(--lime); }
+  .faq { max-width:820px; }
+  .faq-list { display:grid; gap:10px; margin-top:48px; }
+  .faq-list details { border-radius:20px; padding:20px 24px; }
+  .faq-list summary { display:flex; justify-content:space-between; align-items:center; gap:16px; cursor:pointer; list-style:none; font-size:18px; font-weight:600; }
+  .faq-list summary::-webkit-details-marker { display:none; }
+  .faq-list summary svg { width:20px; height:20px; flex:none; color:var(--ink3); transition:transform .3s var(--ease); }
+  .faq-list details[open] summary svg { transform:rotate(45deg); }
+  .faq-list p { margin:12px 0 0; color:var(--ink2); }
+  .final .fine a { color:var(--ink); text-decoration:underline; text-underline-offset:3px; }
 
-    .final { padding:96px 0 104px; text-align:center; }
-    .stores { margin-top:32px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
-    .store { display:flex; align-items:center; gap:12px; padding:10px 18px; border-radius:14px; border:1px solid #2A2A2A; background:#1A1A1A; transition:background-color .2s, transform .1s ease-out; }
-    .store:hover { background:#242424; }
+  /* ---------- coaches: hero cast (whiteboard → blocks → athlete's phone) ---------- */
+  .hero:has(.cast) .wrap { grid-template-columns:1fr 520px; }
+  .cast { position:relative; width:520px; height:560px; justify-self:end; animation:phoneIn 1.3s var(--ease) both .55s; }
+  .cast .wb { position:absolute; left:0; top:96px; width:250px; padding:22px 22px 24px; border-radius:22px; font-family:'JetBrains Mono', ui-monospace, monospace; transform:rotate(-2deg); }
+  .wb-d { font-size:12px; color:var(--ink3); letter-spacing:.06em; }
+  .wb-t { font-size:30px; font-weight:500; margin:4px 0 8px; }
+  .wb-l span { display:block; font-size:14px; line-height:1.85; color:var(--ink); }
+  .cast .chips { position:absolute; left:6px; top:150px; width:250px; }
+  .cast .chips .blk { background:#2A2A2D; box-shadow:0 18px 40px -18px #000; opacity:0; }
+  .blk { display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:center; padding:12px 14px; border-radius:16px; background:rgba(255,255,255,.06); }
+  .blk + .blk { margin-top:8px; }
+  .blk i { display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:rgba(204,255,0,.14); color:var(--lime); font-style:normal; font-weight:700; font-size:14px; }
+  .blk b { display:block; font-size:15px; font-weight:600; }
+  .blk span { display:block; font-size:13px; color:var(--ink2); }
+  .cast .phone { position:absolute; right:0; top:0; width:248px; max-width:none; box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 50px 120px -40px rgba(204,255,0,.35), 0 40px 80px -30px #000; }
+  .cast .notif { position:absolute; top:58px; left:236px; right:-26px; z-index:2; display:grid; grid-template-columns:38px 1fr; gap:12px; align-items:center; padding:14px 16px; border-radius:22px; }
+  .notif img { width:38px; height:38px; border-radius:10px; }
+  .notif small { display:flex; justify-content:space-between; font-size:12px; color:var(--ink2); font-weight:600; }
+  .notif b { display:block; font-size:14px; font-weight:600; margin-top:2px; line-height:1.3; }
+  .notif span { display:block; font-size:13px; color:var(--ink2); }
 
-    .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
-    .reveal.in { opacity:1; transform:none; }
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid #CCFF00; outline-offset:3px; border-radius:6px; }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior:auto; }
-      .reveal { opacity:1 !important; transform:none !important; transition:none; }
-      .screen video, .chapter, .chapter-more, .chapter-title, .nav, .nav-cta, .faq-plus { transition:none; }
-    }
+  .cast.play .wb-l span { animation:wbLine 8s var(--ease) infinite; }
+  .cast.play .wb-l span:nth-child(2) { animation-delay:.25s; }
+  .cast.play .wb-l span:nth-child(3) { animation-delay:.5s; }
+  .cast.play .wb-l span:nth-child(4) { animation-delay:.75s; }
+  .cast.play .wb { animation:wbDim 8s var(--ease) infinite; }
+  .cast.play .chips .blk { animation:chipGo 8s var(--ease) infinite; }
+  .cast.play .chips .blk:nth-child(2) { animation-delay:.15s; }
+  .cast.play .chips .blk:nth-child(3) { animation-delay:.3s; }
+  .cast.play .phone { animation:phoneIn 1.3s var(--ease) both .55s, ping 8s var(--ease) infinite 1.6s; }
+  .cast.play .notif { animation:notifIn 8s var(--spring) infinite; }
+  @keyframes wbLine { 0% { opacity:0; transform:translateX(-8px); } 5%, 30% { opacity:1; transform:none; } 38%, 90% { opacity:.25; } 97%, 100% { opacity:0; } }
+  @keyframes wbDim { 0%, 30% { transform:rotate(-2deg); } 40%, 92% { transform:rotate(-2deg) scale(.97); } 100% { transform:rotate(-2deg); } }
+  @keyframes chipGo {
+    0%, 30% { opacity:0; transform:translateY(10px) scale(.92); }
+    37% { opacity:1; transform:none; }
+    48% { opacity:1; transform:none; }
+    60% { opacity:.9; transform:translate(250px, -40px) scale(.5); }
+    64%, 100% { opacity:0; transform:translate(270px, -50px) scale(.4); }
+  }
+  @keyframes ping { 0%, 59% { scale:1; } 63% { scale:1.03; } 70%, 100% { scale:1; } }
+  @keyframes notifIn { 0%, 61% { opacity:0; transform:translateY(-18px) scale(.96); } 66%, 92% { opacity:1; transform:none; } 97%, 100% { opacity:0; transform:translateY(-8px); } }
+  .cast:not(.play) .chips { display:none; }
+
+  @media (max-width: 1100px) { .hero:has(.cast) .wrap { grid-template-columns:1fr 430px; } .cast { zoom:.82; } }
+  @media (max-width: 900px) {
+    .hero:has(.cast) .wrap { grid-template-columns:1fr; }
+    .cast { zoom:.62; justify-self:center; }
+  }
+
+  /* ---------- coaches: the tour scrolls, with the five steps pinned on top ---------- */
+  .steps { display:none; }
+  html.scrolly .tour-track { height:calc(100vh + 5 * 55vh); }
+  html.scrolly .tour-pin { position:sticky; top:84px; }
+  html.scrolly .tour { --phone-w:min(300px, max(210px, calc((100vh - 360px) * .4618 + 9px))); padding-bottom:40px; }
+  html.scrolly .tour-panel { margin-top:12px; padding:28px 56px; }
+  html.scrolly .steps { display:grid; grid-template-columns:repeat(5, 1fr); border-radius:18px; overflow:hidden; }
+  .steps button { position:relative; font:inherit; font-size:14px; font-weight:600; color:var(--ink3); background:none; border:0; border-right:1px solid var(--line); padding:14px 10px; cursor:pointer; transition:color .3s, background .3s; }
+  .steps button:last-child { border-right:0; }
+  .steps button:hover { color:var(--ink2); background:rgba(255,255,255,.03); }
+  .steps button.on { color:var(--ink); }
+  .steps button::after { content:""; position:absolute; left:14px; right:14px; bottom:0; height:2px; border-radius:2px; background:var(--lime); box-shadow:0 0 10px var(--lime); transform:scaleX(var(--p, 0)); transform-origin:left center; }
+  .steps button.done::after { transform:scaleX(1); opacity:.35; box-shadow:none; }
+
+  /* ---------- coaches: the calendar lies back on the desk and stands up as you scroll ---------- */
+  .desk { perspective:1800px; }
+  .cal.live { --k:0; transform-origin:50% 100%; transform:rotateX(calc((1 - var(--k)) * 28deg)) scale(calc(.9 + var(--k) * .1)); opacity:calc(.45 + var(--k) * .55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.1), 0 60px 120px -40px #000, 0 0 calc(var(--k) * 90px) calc(var(--k) * -30px) rgba(204,255,0,.35); will-change:transform; }
+  .desk .phone { transition:transform .9s var(--spring), opacity .6s; }
+  .desk:has(.cal.live) .phone { transform:translateY(calc((1 - var(--k, 0)) * 60px)); }
+
+  /* ---------- coaches: how many athletes → your plan ---------- */
+  .calc { margin-top:40px; padding:26px 28px; border-radius:26px; }
+  .calc label { display:block; font-family:var(--display); font-size:22px; font-weight:700; letter-spacing:-.02em; }
+  .calc-row { display:grid; grid-template-columns:1fr auto; gap:24px; align-items:center; margin-top:16px; }
+  .calc output { font-variant-numeric:tabular-nums; min-width:150px; text-align:right; }
+  .calc output b { font-family:var(--display); font-size:44px; font-weight:800; letter-spacing:-.04em; color:var(--lime); }
+  .calc output span { color:var(--ink2); }
+  .calc input[type=range] { --v:45%; -webkit-appearance:none; appearance:none; width:100%; height:8px; border-radius:99px; background:linear-gradient(90deg, var(--lime) var(--v), rgba(255,255,255,.12) var(--v)); outline-offset:6px; }
+  .calc input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:30px; height:30px; border-radius:50%; background:#fff; box-shadow:0 0 0 6px rgba(204,255,0,.25), 0 6px 18px rgba(0,0,0,.5); cursor:grab; transition:transform .3s var(--spring); }
+  .calc input[type=range]:active::-webkit-slider-thumb { transform:scale(1.15); cursor:grabbing; }
+  .calc input[type=range]::-moz-range-thumb { width:30px; height:30px; border:0; border-radius:50%; background:#fff; box-shadow:0 0 0 6px rgba(204,255,0,.25); }
+  .calc-out { margin:14px 0 0; display:flex; flex-wrap:wrap; gap:6px 18px; font-size:17px; }
+  .calc-out [data-plan] { font-weight:600; }
+  .calc-out [data-per] { color:var(--ink2); }
+  .plans .plan, .pricing .more { transition:opacity .4s, transform .6s var(--spring), box-shadow .4s; }
+  .pricing.picking .plan:not(.sel), .pricing.picking .more:not(.sel) { opacity:.42; }
+  .pricing .plan.sel, .pricing .more.sel { transform:translateY(-6px); box-shadow:inset 0 0 0 1.5px var(--lime), 0 30px 60px -30px rgba(204,255,0,.45); }
+  @media (max-width: 700px) {
+    .calc-row { grid-template-columns:1fr; gap:10px; }
+    .calc output { text-align:left; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .plans .plan, .pricing .more { transition:opacity .2s; }
+    .pricing .plan.sel, .pricing .more.sel { transform:none; }
+  }
   </style>
 </head>
+<body>
 
-<body class="bg-bg text-ink font-sans antialiased selection:bg-primary selection:text-bg overflow-x-hidden">
-
-  <header class="nav-wrap">
-    <nav class="nav" aria-label="Principal">
-      <a href="index.es.html" class="nav-logo" aria-label="Aura, inicio">
-        <img src="assets/aura_logo.png" alt="" class="h-8 w-8" />
-        <span>AURA</span>
-      </a>
-      <div class="nav-links">
-        <a href="#como">Cómo funciona</a>
-        <a href="#ordenador">Ordenador</a>
-        <a href="#precios">Precios</a>
-        <a href="#faq">Preguntas</a>
-      </div>
-      <div class="nav-end">
-        <span class="lang"><a href="coaches.html" hreflang="en" lang="en">EN</a><span aria-hidden="true">·</span><span aria-current="page">ES</span></span>
-        <a href="#empezar" class="nav-cta" data-start data-umami-event="start_click" data-umami-event-loc="nav">Empezar</a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-  <section id="top" class="hero">
-    <div class="wrap">
-      <p class="reveal eyebrow">Para coaches · CrossFit · Híbrido</p>
-      <h1 class="h1">
-        <span class="reveal">Programa la semana.</span>
-        <span class="reveal">Les llega sola.</span>
-        <span class="reveal">Mira cómo cayó.</span>
-      </h1>
-      <p class="reveal lede">Mandas la semana como siempre y sabes quién la ha hecho y cómo le ha ido, sin perseguir a nadie.</p>
-      <div class="reveal"><a href="#empezar" class="cta" data-start data-cta data-umami-event="start_click" data-umami-event-loc="hero">Empezar gratis</a></div>
-      <p class="reveal"><a href="https://coach.pampaiter.com/app/" class="alt-link" data-umami-event="web_click" data-umami-event-loc="hero">o empieza desde el ordenador →</a></p>
-      <p class="reveal fine">Gratis hasta 3 atletas · iOS y Android</p>
+<nav>
+  <div class="bar glass glass-lg">
+    <a class="brand" href="index.es.html" aria-label="Aura, inicio"><img src="assets/aura_logo.png" alt="" />AURA</a>
+    <div class="links"><a href="#como">Cómo funciona</a><a href="#ordenador">Ordenador</a><a href="#precios">Precios</a><a href="#faq">Preguntas</a></div>
+    <div class="nav-right">
+      <span class="lang"><a href="coaches.html" hreflang="en" lang="en">EN</a> · <span class="lime" aria-current="page">ES</span></span>
+      <a class="btn btn-lime nav-cta" href="#empezar" data-start data-umami-event="start_click" data-umami-event-loc="nav">Empezar</a>
     </div>
-  </section>
+  </div>
+</nav>
 
-  <section id="como" class="tour">
-    <div class="wrap">
-      <div class="tour-head">
-        <p class="reveal eyebrow">Cómo funciona</p>
-        <h2 class="reveal h2">De mandar la semana a saber cómo le ha ido a cada uno.</h2>
-        <p class="reveal micro">Pantallas reales de la app, con datos de ejemplo. El aviso del paso 4 es una recreación del que envía Aura.</p>
+<main>
+<header class="hero" id="top">
+  <div class="hero-photo" role="img" aria-label="Interior de un box con racks y bancos" style="background-image:url('assets/photos/gym.jpg'); background-position:center 40%;"></div>
+  <div class="wrap">
+    <div>
+      <h1 class="display"><span>Programa la semana.</span><span><span class="lime">Les llega sola.</span></span></h1>
+      <p class="hero-sub">Mandas la semana como siempre y sabes quién la ha hecho y cómo le ha ido, sin perseguir a nadie.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-lime" href="#empezar" data-start data-cta data-umami-event="start_click" data-umami-event-loc="hero">Empezar gratis <span class="arrow">→</span></a>
+        <a class="btn glass" href="https://coach.pampaiter.com/app/" data-umami-event="web_click" data-umami-event-loc="hero">Empezar desde el ordenador</a>
       </div>
+      <p class="fine">Gratis hasta 3 atletas · iOS, Android y web</p>
+    </div>
+    <div class="cast" role="img" aria-label="Una pizarra que se convierte en la sesión y llega al móvil del atleta">
+      <div class="wb solid" aria-hidden="true">
+        <div class="wb-d">LUN · RX</div>
+        <div class="wb-t">RX</div>
+        <div class="wb-l"><span>Back squat 5×5 @75%</span><span>Fran 21-15-9</span><span>Thruster 43 kg · Pull-up</span><span>Hollow 3×30''</span></div>
+      </div>
+      <div class="chips" aria-hidden="true">
+        <div class="blk"><i>A</i><div><b>Fuerza</b><span>5×5 · 75 %</span></div></div>
+        <div class="blk"><i>B</i><div><b>WOD · Fran</b><span>21-15-9 · cap 8'</span></div></div>
+        <div class="blk"><i>C</i><div><b>Accesorio</b><span>3 × 30 s</span></div></div>
+      </div>
+      <div class="phone"><img src="assets/captures/cap-pulse.png" alt="" /></div>
+      <div class="notif glass glass-lg" aria-hidden="true"><img src="assets/aura_icon.png" alt="" /><div><small><span>AURA</span><span>ahora</span></small><b>Tu coach ha publicado la sesión</b><span>Fuerza de pierna · 3 bloques</span></div></div>
+    </div>
+  </div>
+</header>
 
-      <div class="tour-panel">
-        <div class="tour-grid">
-          <div id="stage" class="reveal stage" role="group" aria-roledescription="carrusel" aria-label="Cómo funciona, en cinco clips">
-            <div class="phone">
-              <div class="screen">
-                <video class="is-on" muted playsinline preload="none" poster="assets/coach/es/1-invite.jpg" aria-label="Un coach invita a su equipo con un link y los atletas van apareciendo en su lista"><source src="assets/coach/es/1-invite.mp4" type="video/mp4" /></video>
-                <video muted playsinline preload="none" data-poster="assets/coach/es/2-groups.jpg" aria-label="Un coach crea el grupo RX marcando a cinco atletas y queda con tres grupos"><source src="assets/coach/es/2-groups.mp4" type="video/mp4" /></video>
-                <video muted playsinline preload="none" data-poster="assets/coach/es/3-program.jpg" aria-label="Un coach escribe la sesión del lunes en el chat y Aura la convierte en una sesión de cuatro bloques"><source src="assets/coach/es/3-program.mp4" type="video/mp4" /></video>
-                <video muted playsinline preload="none" data-poster="assets/coach/es/4-arrives.jpg" aria-label="Un atleta recibe el aviso de su coach, abre la sesión y ve 60 kilos en la primera serie"><source src="assets/coach/es/4-arrives.mp4" type="video/mp4" /></video>
-                <video muted playsinline preload="none" data-poster="assets/coach/es/5-landed.jpg" aria-label="El resumen de un grupo: cuántos entrenaron, el RPE por bloque y la lista de cosas a vigilar"><source src="assets/coach/es/5-landed.mp4" type="video/mp4" /></video>
-              </div>
-            </div>
-            <div class="stage-ctrl">
-              <div class="segs">
-                <button type="button" class="seg" aria-label="Paso 1: invita" aria-current="step"><i></i></button>
-                <button type="button" class="seg" aria-label="Paso 2: agrupa"><i></i></button>
-                <button type="button" class="seg" aria-label="Paso 3: programa"><i></i></button>
-                <button type="button" class="seg" aria-label="Paso 4: les llega"><i></i></button>
-                <button type="button" class="seg" aria-label="Paso 5: cómo cayó"><i></i></button>
-              </div>
-              <button type="button" class="pp" aria-label="Reproducir" data-l-play="Reproducir" data-l-pause="Pausa" data-l-replay="Volver a ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+<div class="facts">
+  <div class="wrap">
+    <div class="strip glass glass-lg">
+      <div><b>3 atletas</b><span>gratis, para siempre</span></div>
+      <div><b>0 €</b><span>lo que pagan tus atletas</span></div>
+      <div><b>Sus kilos</b><span>calculados desde su PR</span></div>
+      <div><b>Cómo cayó</b><span>quién la hizo y cuánto costó</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="como" class="tour">
+  <div class="wrap">
+    <div class="tour-head rv">
+      <div class="label lime">Cómo funciona</div>
+      <h2 class="display" style="font-size:clamp(40px,5vw,72px); margin-top:14px">De mandar la semana a saber cómo le ha ido a cada uno.</h2>
+      <p class="micro">Pantallas reales de la app, con datos de ejemplo. El aviso del paso 4 es una recreación del que envía Aura.</p>
+    </div>
+
+  </div>
+  <div class="tour-track">
+    <div class="tour-pin">
+      <div class="wrap"><div class="steps glass glass-lg" role="group" aria-label="Cómo funciona, en cinco clips">
+        <button type="button" data-step="0">01 · Invita</button><button type="button" data-step="1">02 · Agrupa</button><button type="button" data-step="2">03 · Programa</button><button type="button" data-step="3">04 · Les llega</button><button type="button" data-step="4">05 · Cómo cayó</button>
+      </div></div>
+      <div class="wrap">
+    <div class="tour-panel">
+      <div class="tour-grid">
+        <div id="stage" class="stage" role="group" aria-roledescription="carrusel" aria-label="Cómo funciona, en cinco clips">
+          <div class="phone">
+            <div class="screen">
+              <video class="is-on" muted playsinline preload="none" poster="assets/coach/es/1-invite.jpg" aria-label="Un coach invita a su equipo con un link y los atletas van apareciendo en su lista"><source src="assets/coach/es/1-invite.mp4" type="video/mp4" /></video>
+              <video muted playsinline preload="none" data-poster="assets/coach/es/2-groups.jpg" aria-label="Un coach crea el grupo RX marcando a cinco atletas y queda con tres grupos"><source src="assets/coach/es/2-groups.mp4" type="video/mp4" /></video>
+              <video muted playsinline preload="none" data-poster="assets/coach/es/3-program.jpg" aria-label="Un coach escribe la sesión del lunes en el chat y Aura la convierte en una sesión de cuatro bloques"><source src="assets/coach/es/3-program.mp4" type="video/mp4" /></video>
+              <video muted playsinline preload="none" data-poster="assets/coach/es/4-arrives.jpg" aria-label="Un atleta recibe el aviso de su coach, abre la sesión y ve 60 kilos en la primera serie"><source src="assets/coach/es/4-arrives.mp4" type="video/mp4" /></video>
+              <video muted playsinline preload="none" data-poster="assets/coach/es/5-landed.jpg" aria-label="El resumen de un grupo: cuántos entrenaron, el RPE por bloque y la lista de cosas a vigilar"><source src="assets/coach/es/5-landed.mp4" type="video/mp4" /></video>
             </div>
           </div>
-
-          <ol id="chapters" class="reveal chapters" aria-live="off">
-            <li class="chapter is-on">
-              <button type="button" class="chapter-btn"><span class="chapter-num">01 · Invita</span><span class="chapter-title">Un link. Tu equipo entra.</span></button>
-              <div class="chapter-more"><div><p class="chapter-desc">Compártelo por donde ya habláis: WhatsApp, Instagram, el grupo del box. Quien lo abre entra en tu equipo y tú ves cómo van llegando.</p></div></div>
-              <span class="chapter-bar" aria-hidden="true"></span>
-            </li>
-            <li class="chapter">
-              <button type="button" class="chapter-btn"><span class="chapter-num">02 · Agrupa</span><span class="chapter-title">RX, Scaled, Masters… o uno a uno.</span></button>
-              <div class="chapter-more"><div><p class="chapter-desc">Crea los grupos que ya tienes en la cabeza y marca quién está en cada uno. Programar para un grupo pesa igual que programar para un atleta.</p></div></div>
-              <span class="chapter-bar" aria-hidden="true"></span>
-            </li>
-            <li class="chapter">
-              <button type="button" class="chapter-btn"><span class="chapter-num">03 · Programa</span><span class="chapter-title">Escríbelo como siempre. Aura lo monta.</span></button>
-              <div class="chapter-more"><div><p class="chapter-desc">No cambias tu forma de programar: lo pegas, lo dictas o le haces una foto a la pizarra, y a ellos les llega listo para entrenar. Tú decides cuándo lo ven.</p></div></div>
-              <span class="chapter-bar" aria-hidden="true"></span>
-            </li>
-            <li class="chapter">
-              <button type="button" class="chapter-btn"><span class="chapter-num">04 · Les llega</span><span class="chapter-title">Aviso al instante. Sus kg, ya calculados.</span></button>
-              <div class="chapter-more"><div><p class="chapter-desc">En cuanto la sesión está a la vista, les llega el aviso y cada uno ve su peso: el 75 % de 80 kg son 60 kg, sin calculadora y sin preguntarte.</p></div></div>
-              <span class="chapter-bar" aria-hidden="true"></span>
-            </li>
-            <li class="chapter">
-              <button type="button" class="chapter-btn"><span class="chapter-num">05 · Cómo cayó</span><span class="chapter-title">Quién la hizo y qué mirar primero.</span></button>
-              <div class="chapter-more"><div><p class="chapter-desc">Por día y por semana: cuántos entrenaron, cuánto les costó y qué bloque se fue de las manos. «A vigilar» te dice por dónde empezar.</p></div></div>
-              <span class="chapter-bar" aria-hidden="true"></span>
-            </li>
-          </ol>
+          <div class="stage-ctrl">
+            <div class="segs">
+              <button type="button" class="seg" aria-label="Paso 1: invita" aria-current="step"><i></i></button>
+              <button type="button" class="seg" aria-label="Paso 2: agrupa"><i></i></button>
+              <button type="button" class="seg" aria-label="Paso 3: programa"><i></i></button>
+              <button type="button" class="seg" aria-label="Paso 4: les llega"><i></i></button>
+              <button type="button" class="seg" aria-label="Paso 5: cómo cayó"><i></i></button>
+            </div>
+            <button type="button" class="pp" aria-label="Reproducir" data-l-play="Reproducir" data-l-pause="Pausa" data-l-replay="Volver a ver"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          </div>
         </div>
+
+        <ol id="chapters" class="chapters" aria-live="off">
+          <li class="chapter is-on"><button type="button" class="chapter-btn"><span class="chapter-num">01 · Invita</span><span class="chapter-title">Un link. Tu equipo entra.</span></button><div class="chapter-more"><div><p class="chapter-desc">Compártelo por donde ya habláis: WhatsApp, Instagram, el grupo del box. Quien lo abre entra en tu equipo y tú ves cómo van llegando.</p></div></div><span class="chapter-bar" aria-hidden="true"></span></li>
+          <li class="chapter"><button type="button" class="chapter-btn"><span class="chapter-num">02 · Agrupa</span><span class="chapter-title">RX, Scaled, Masters… o uno a uno.</span></button><div class="chapter-more"><div><p class="chapter-desc">Crea los grupos que ya tienes en la cabeza y marca quién está en cada uno. Programar para un grupo pesa igual que programar para un atleta.</p></div></div><span class="chapter-bar" aria-hidden="true"></span></li>
+          <li class="chapter"><button type="button" class="chapter-btn"><span class="chapter-num">03 · Programa</span><span class="chapter-title">Escríbelo como siempre. Aura lo monta.</span></button><div class="chapter-more"><div><p class="chapter-desc">No cambias tu forma de programar: lo pegas, lo dictas o le haces una foto a la pizarra, y a ellos les llega listo para entrenar. Tú decides cuándo lo ven.</p></div></div><span class="chapter-bar" aria-hidden="true"></span></li>
+          <li class="chapter"><button type="button" class="chapter-btn"><span class="chapter-num">04 · Les llega</span><span class="chapter-title">Aviso al instante. Sus kg, ya calculados.</span></button><div class="chapter-more"><div><p class="chapter-desc">En cuanto la sesión está a la vista, les llega el aviso y cada uno ve su peso: el 75 % de 80 kg son 60 kg, sin calculadora y sin preguntarte.</p></div></div><span class="chapter-bar" aria-hidden="true"></span></li>
+          <li class="chapter"><button type="button" class="chapter-btn"><span class="chapter-num">05 · Cómo cayó</span><span class="chapter-title">Quién la hizo y qué mirar primero.</span></button><div class="chapter-more"><div><p class="chapter-desc">Por día y por semana: cuántos entrenaron, cuánto les costó y qué bloque se fue de las manos. «A vigilar» te dice por dónde empezar.</p></div></div><span class="chapter-bar" aria-hidden="true"></span></li>
+        </ol>
       </div>
     </div>
-  </section>
-
-  <section id="ordenador" class="web">
-    <div class="wrap">
-      <p class="reveal eyebrow">Desde el ordenador</p>
-      <h2 class="reveal h2">La semana entera, en una pantalla grande.</h2>
-      <p class="reveal lede">El calendario de todo tu equipo, el editor de sesiones y quién entrenó, de un vistazo. Entras con Google y empiezas gratis.</p>
-      <img class="reveal web-shot" src="assets/coach/es/web-calendar.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="El calendario de la web de Aura: dos semanas de sesiones por grupo" />
-      <div class="reveal"><a href="https://coach.pampaiter.com/app/" class="cta" data-umami-event="web_click" data-umami-event-loc="section">Abrir la web</a></div>
-      <p class="reveal fine">Gratis hasta 3 atletas · Tus atletas entrenan con la app</p>
-    </div>
-  </section>
-
-  <section id="precios" class="pricing light">
-    <div class="wrap narrow">
-      <p class="reveal eyebrow">Precios</p>
-      <h2 class="reveal h2">A 20 atletas te cuesta menos que la cuota de uno.</h2>
-      <p class="reveal lede">Tus atletas no pagan: entran con tu link y la planificación les llega incluida, sin PRO.</p>
-      <ul class="reveal plans">
-        <li class="plan">
-          <div><p class="plan-name">Hasta 3 atletas</p><p class="plan-tag">Empiezas aquí</p></div>
-          <p class="plan-price"><span class="price">Gratis</span></p>
-        </li>
-        <li class="plan">
-          <div><p class="plan-name">Hasta 20 atletas</p><p class="plan-tag"><span class="tag">Recomendado</span></p></div>
-          <p class="plan-price"><span class="price">19,99 €</span><span class="per"> /mes</span><span class="each">desde 1 € por atleta</span></p>
-        </li>
-        <li class="plan">
-          <div><p class="plan-name">Hasta 60 atletas</p></div>
-          <p class="plan-price"><span class="price">39,99 €</span><span class="per"> /mes</span><span class="each">desde 0,67 € por atleta</span></p>
-        </li>
-        <li class="plan">
-          <div><p class="plan-name">Hasta 200 atletas</p></div>
-          <p class="plan-price"><span class="price">79,99 €</span><span class="per"> /mes</span><span class="each">desde 0,40 € por atleta</span></p>
-        </li>
-        <li class="plan">
-          <div><p class="plan-name">Más de 200 atletas</p></div>
-          <p class="plan-price"><a href="mailto:info@pampaiter.com?subject=Aura%20para%20coaches" class="plan-talk" data-umami-event="mail_click" data-umami-event-loc="pricing">Escríbeme ›</a></p>
-        </li>
-      </ul>
-      <div class="reveal"><a href="#empezar" class="cta cta-ink" data-start data-cta data-umami-event="start_click" data-umami-event-loc="pricing">Empezar gratis</a></div>
-      <p class="reveal fine">Cancela cuando quieras.</p>
-      <p class="reveal micro">Precios en euros, con IVA. Se contratan desde la app.</p>
-    </div>
-  </section>
-
-  <section id="faq" class="light relative py-20 sm:py-28">
-    <div class="mx-auto max-w-3xl px-5 sm:px-8">
-      <p class="reveal eyebrow text-center">Preguntas</p>
-      <h2 class="reveal h2 text-center">Lo que suelen preguntar.</h2>
-      <div class="reveal mt-10 space-y-3">
-        <details class="tile px-5 py-4">
-          <summary class="flex items-center justify-between gap-4 text-[#1D1D1F] font-semibold">
-            <span>¿Mis atletas tienen que pagar?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="faq-plus h-5 w-5 text-[#6E6E73] shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </summary>
-          <p class="mt-3 text-[#6E6E73] leading-relaxed">No. Entran con tu link y tienen la planificación incluida, sin pagar PRO.</p>
-        </details>
-        <details class="tile px-5 py-4">
-          <summary class="flex items-center justify-between gap-4 text-[#1D1D1F] font-semibold">
-            <span>¿Cuánto me cuesta a mí?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="faq-plus h-5 w-5 text-[#6E6E73] shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </summary>
-          <p class="mt-3 text-[#6E6E73] leading-relaxed">Hasta 3 atletas, nada. Después, 19,99 € al mes hasta 20 atletas, 39,99 € hasta 60 y 79,99 € hasta 200. Si tienes más, escríbeme y lo hablamos.</p>
-        </details>
-        <details class="tile px-5 py-4">
-          <summary class="flex items-center justify-between gap-4 text-[#1D1D1F] font-semibold">
-            <span>¿Qué necesito para empezar?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="faq-plus h-5 w-5 text-[#6E6E73] shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </summary>
-          <p class="mt-3 text-[#6E6E73] leading-relaxed">La app en iOS o Android. Al crear la cuenta eliges «Entreno a otros» y ya tienes tu link de equipo.</p>
-        </details>
-        <details class="tile px-5 py-4">
-          <summary class="flex items-center justify-between gap-4 text-[#1D1D1F] font-semibold">
-            <span>¿Puedo seguir escribiendo la semana como ahora?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="faq-plus h-5 w-5 text-[#6E6E73] shrink-0" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </summary>
-          <p class="mt-3 text-[#6E6E73] leading-relaxed">Sí. Pega el texto, díctalo o haz una foto y Aura lo monta. Puedes ajustar cualquier bloque en el editor.</p>
-        </details>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="empezar" class="final">
-    <div class="wrap narrow">
-      <h2 class="reveal h2">¿Lo probamos con tu equipo?</h2>
-      <p class="reveal lede">Empieza gratis con hasta 3 atletas: descarga Aura y, al crear la cuenta, elige «Entreno a otros».</p>
-      <div id="stores" class="reveal stores">
-        <a href="https://play.google.com/store/apps/details?id=com.pampa.aura" target="_blank" rel="noopener" class="store" data-store="android" data-umami-event="store_click" data-umami-event-os="android">
-          <svg viewBox="0 0 24 24" class="h-7 w-7" aria-hidden="true">
-            <path d="M3.6 2.2c-.3.2-.5.6-.5 1.1v17.4c0 .5.2.9.5 1.1l9.3-9.8L3.6 2.2z" fill="#00E0FF"/>
-            <path d="M16.5 8.6 12.9 12l3.6 3.4 4.3-2.4c.7-.4.7-1.6 0-2L16.5 8.6z" fill="#CCFF00"/>
-            <path d="M3.6 2.2 12.9 12l3.6-3.4L5.1 2.4c-.6-.3-1.1-.4-1.5-.2z" fill="#fff"/>
-            <path d="M3.6 21.8c.4.2.9.1 1.5-.2l11.4-6.2L12.9 12 3.6 21.8z" fill="#9A9A9A"/>
-          </svg>
-          <span class="text-left leading-tight"><span class="block text-[10px] text-ink3">Descarga en</span><span class="block text-sm font-semibold text-ink">Google Play</span></span>
-        </a>
-        <a href="https://apps.apple.com/us/app/aura-ai-training-coach/id6773849897" target="_blank" rel="noopener" class="store" data-store="ios" data-umami-event="store_click" data-umami-event-os="ios">
-          <svg viewBox="0 0 24 24" class="h-7 w-7 fill-ink" aria-hidden="true"><path d="M17.05 12.04c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.25-.86-1.67.03-3.21.97-4.07 2.46-1.73 3-.44 7.46 1.25 9.9.82 1.2 1.8 2.54 3.08 2.49 1.24-.05 1.71-.8 3.21-.8 1.5 0 1.92.8 3.23.78 1.33-.03 2.18-1.22 3-2.42.94-1.39 1.33-2.73 1.35-2.8-.03-.01-2.59-1-2.62-3.93zM14.6 4.8c.69-.83 1.15-1.99 1.02-3.14-.99.04-2.18.66-2.89 1.49-.64.73-1.2 1.9-1.05 3.02 1.1.09 2.23-.56 2.92-1.37z"/></svg>
-          <span class="text-left leading-tight"><span class="block text-[10px] text-ink3">Descarga en la</span><span class="block text-sm font-semibold text-ink">App Store</span></span>
-        </a>
-      </div>
-      <p class="reveal fine">¿Dudas? <a href="mailto:info@pampaiter.com?subject=Aura%20para%20coaches" class="u" data-umami-event="mail_click" data-umami-event-loc="faq">Escríbeme</a>.</p>
+<section class="sec" id="ordenador">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label lime">Desde el ordenador</div>
+      <h2 class="display" style="margin-top:14px">La semana entera,<br/><span class="lime">en una pantalla grande</span>.</h2>
+      <p class="lede">El calendario de todo tu equipo, el editor de sesiones y quién entrenó, de un vistazo. Arrastras sesiones, copias semanas y montas ciclos por fases.</p>
     </div>
-  </section>
-  </main>
-
-  <footer class="border-t border-border">
-    <div class="mx-auto max-w-7xl px-5 sm:px-8 py-12">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
-        <a href="index.es.html" class="flex items-center gap-2.5">
-          <img src="assets/aura_logo.png" alt="Aura" class="h-8 w-8" />
-          <span class="font-mono font-extrabold tracking-[0.18em] text-[15px]">AURA</span>
-        </a>
-        <div class="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 text-sm text-ink2">
-          <a href="index.es.html" class="hover:text-ink transition-colors">Aura</a>
-          <a href="coaches.es.html" class="hover:text-ink transition-colors">Coaches</a>
-          <a href="terms.es.html" class="hover:text-ink transition-colors">Términos</a>
-          <a href="privacy.es.html" class="hover:text-ink transition-colors">Privacidad</a>
-          <a href="support.es.html" class="hover:text-ink transition-colors">Soporte</a>
-          <a href="legal.es.html" class="hover:text-ink transition-colors">Aviso legal</a>
-          <a href="mailto:info@pampaiter.com" class="hover:text-ink transition-colors" data-umami-event="mail_click" data-umami-event-loc="footer">Contacto</a>
-        </div>
-      </div>
-      <div class="mt-10 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink3">
-        <p>© 2026 PAMPA ITER SL. Todos los derechos reservados.</p>
-        <p class="label text-[10px]">Un producto de Aura · Hecho para atletas</p>
-      </div>
+    <div class="desk rv">
+      <div class="screen cal"><img src="assets/coach/es/web-calendar-v2.webp" width="1485" height="728" alt="El calendario de la web de Aura: dos semanas de sesiones por grupo" loading="lazy" decoding="async" /></div>
+      <div class="phone"><img src="assets/captures/cap-pulse.png" alt="Pulse del atleta con la sesión que le manda su coach" loading="lazy" /></div>
     </div>
-  </footer>
+    <div class="feats">
+      <div class="feat solid rv"><div class="k">Seguimiento</div><b>La carga de cada atleta, semana a semana</b><p>Esfuerzo por minutos contra su rango normal. Quien se pasa o no entrena sale primero.</p></div>
+      <div class="feat solid rv"><div class="k">Cómo cayó</div><b>Cada sesión, atleta por atleta</b><p>Quién la hizo, cuánto le costó y qué bloque se fue de las manos.</p></div>
+      <div class="feat solid rv"><div class="k">La IA te avisa</div><b>Dónde mirar y qué preguntarle</b><p>Lee los datos de cada atleta y te da de 2 a 4 pistas. Nunca programa por ti.</p></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-lime" href="https://coach.pampaiter.com/app/" data-umami-event="web_click" data-umami-event-loc="section">Abrir la web <span class="arrow">→</span></a>
+      <small>Entras con Google y empiezas gratis. Tus atletas entrenan con la app.</small>
+    </div>
+  </div>
+</section>
 
-  <script>
+<section class="sec pricing" id="precios">
+  <div class="pricing-photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="rv">
+      <div class="label lime">Precios</div>
+      <h2 class="display" style="margin-top:14px">A 20 atletas,<br/><span class="lime">menos que la cuota de uno</span>.</h2>
+      <p class="lede">Tus atletas no pagan: entran con tu link y la planificación les llega incluida, sin PRO.</p>
+    </div>
+    <div class="calc glass glass-lg rv" data-prices="0,19.99,39.99,79.99" data-caps="3,20,60,200" data-lang="es">
+      <label for="ath">¿Cuántos atletas tienes?</label>
+      <div class="calc-row">
+        <input id="ath" type="range" min="1" max="250" value="12" step="1" />
+        <output for="ath"><b data-n>12</b> <span>atletas</span></output>
+      </div>
+      <p class="calc-out" aria-live="polite"><span data-plan></span><span data-per></span></p>
+      <template data-l-free>Gratis, para siempre</template><template data-l-plan>Plan de {cap} atletas: {price} al mes</template><template data-l-per>Sale a {per} por atleta</template><template data-l-over>Más de 200: escríbeme y lo vemos</template>
+    </div>
+    <div class="plans four">
+      <div class="plan glass glass-lg rv" data-tier="0"><div class="name">3 atletas</div><div class="story">Empiezas aquí</div><div class="price">0 €</div><div class="alt">para siempre</div></div>
+      <div class="plan rec glass glass-lg rv" data-tier="1"><div class="name lime">20 atletas</div><div class="story">Recomendado</div><div class="price">19,99 €<small>/mes</small></div><div class="alt">desde 1 € por atleta</div></div>
+      <div class="plan glass glass-lg rv" data-tier="2"><div class="name">60 atletas</div><div class="story">Para un box</div><div class="price">39,99 €<small>/mes</small></div><div class="alt">desde 0,67 € por atleta</div></div>
+      <div class="plan glass glass-lg rv" data-tier="3"><div class="name">200 atletas</div><div class="story">Para varios grupos</div><div class="price">79,99 €<small>/mes</small></div><div class="alt">desde 0,40 € por atleta</div></div>
+    </div>
+    <div class="more glass glass-lg rv" data-tier="4"><b>¿Más de 200 atletas?</b><a href="mailto:info@pampaiter.com?subject=Aura%20para%20coaches" data-umami-event="mail_click" data-umami-event-loc="pricing">Escríbeme ›</a></div>
+    <div class="cta-row">
+      <a class="btn btn-lime" href="#empezar" data-start data-cta data-umami-event="start_click" data-umami-event-loc="pricing">Empezar gratis <span class="arrow">→</span></a>
+      <small>Cancela cuando quieras. Precios con IVA; se contratan desde la app.</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="wrap faq">
+    <div class="rv">
+      <div class="label lime">Preguntas</div>
+      <h2 class="display" style="margin-top:14px">Lo que suelen preguntar.</h2>
+    </div>
+    <div class="faq-list">
+      <details class="solid rv"><summary><span>¿Mis atletas tienen que pagar?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>No. Entran con tu link y tienen la planificación incluida, sin pagar PRO.</p></details>
+      <details class="solid rv"><summary><span>¿Cuánto me cuesta a mí?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Hasta 3 atletas, nada. Después, 19,99 € al mes hasta 20 atletas, 39,99 € hasta 60 y 79,99 € hasta 200. Si tienes más, escríbeme y lo hablamos.</p></details>
+      <details class="solid rv"><summary><span>¿Qué necesito para empezar?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>La app en iOS o Android. Al crear la cuenta eliges «Entreno a otros» y ya tienes tu link de equipo. También puedes empezar desde el ordenador, con Google.</p></details>
+      <details class="solid rv"><summary><span>¿Puedo seguir escribiendo la semana como ahora?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí. Pega el texto, díctalo o haz una foto y Aura lo monta. Puedes ajustar cualquier bloque en el editor.</p></details>
+      <details class="solid rv"><summary><span>¿Puedo programar desde el ordenador?</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><p>Sí. En la web tienes el calendario de todo el equipo, el editor y el seguimiento. Tus atletas entrenan con la app del móvil.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="empezar">
+  <div class="wrap rv">
+    <h2 class="display">¿Lo probamos con<br/><span class="lime">tu equipo</span>?</h2>
+    <p>Empieza gratis con hasta 3 atletas: descarga Aura y, al crear la cuenta, elige «Entreno a otros».</p>
+    <div class="stores" id="stores">
+      <a class="store glass" href="https://play.google.com/store/apps/details?id=com.pampa.aura" target="_blank" rel="noopener" data-store="android" data-umami-event="store_click" data-umami-event-os="android"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3.6 2.2c-.3.2-.5.6-.5 1.1v17.4c0 .5.2.9.5 1.1l9.3-9.8L3.6 2.2z" fill="#4285F4"/><path d="M16.5 8.6 12.9 12l3.6 3.4 4.3-2.4c.7-.4.7-1.6 0-2L16.5 8.6z" fill="#FBBC04"/><path d="M3.6 2.2 12.9 12l3.6-3.4L5.1 2.4c-.6-.3-1.1-.4-1.5-.2z" fill="#34A853"/><path d="M3.6 21.8c.4.2.9.1 1.5-.2l11.4-6.2L12.9 12 3.6 21.8z" fill="#EA4335"/></svg><span><small>Descarga en</small><b>Google Play</b></span></a>
+      <a class="store glass" href="https://apps.apple.com/us/app/aura-ai-training-coach/id6773849897" target="_blank" rel="noopener" data-store="ios" data-umami-event="store_click" data-umami-event-os="ios"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="#F2F2F0"><path d="M17.05 12.04c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.25-.86-1.67.03-3.21.97-4.07 2.46-1.73 3-.44 7.46 1.25 9.9.82 1.2 1.8 2.54 3.08 2.49 1.24-.05 1.71-.8 3.21-.8 1.5 0 1.92.8 3.23.78 1.33-.03 2.18-1.22 3-2.42.94-1.39 1.33-2.73 1.35-2.8-.03-.01-2.59-1-2.62-3.93zM14.6 4.8c.69-.83 1.15-1.99 1.02-3.14-.99.04-2.18.66-2.89 1.49-.64.73-1.2 1.9-1.05 3.02 1.1.09 2.23-.56 2.92-1.37z"/></svg><span><small>Descarga en la</small><b>App Store</b></span></a>
+    </div>
+    <p class="fine" style="animation:none">¿Dudas? <a href="mailto:info@pampaiter.com?subject=Aura%20para%20coaches" data-umami-event="mail_click" data-umami-event-loc="faq">Escríbeme</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 PAMPA ITER SL</span>
+    <div class="fl"><a href="index.es.html">Aura</a><a href="terms.es.html">Términos</a><a href="privacy.es.html">Privacidad</a><a href="support.es.html">Soporte</a><a href="legal.es.html">Aviso legal</a><a href="mailto:info@pampaiter.com" data-umami-event="mail_click" data-umami-event-loc="footer">Contacto</a></div>
+  </div>
+</footer>
+
+<script>
     (function () {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var saveData = !!(navigator.connection && navigator.connection.saveData);
@@ -510,6 +812,58 @@
         seePrices.observe(priced);
       }
 
+      /* Hero: the whiteboard turns into the session and lands on the athlete's phone, on a loop. */
+      var cast = document.querySelector('.cast');
+      if (cast && !reduce) cast.classList.add('play');
+
+      /* Calendar: it starts tilted back and stands up flat as it scrolls into view. */
+      var cal = document.querySelector('.cal');
+      if (cal && !reduce) {
+        cal.classList.add('live');
+        var desk = cal.parentElement;
+        var stand = function () {
+          var r = cal.getBoundingClientRect(), vh = window.innerHeight;
+          var k = Math.max(0, Math.min(1, (vh * 0.95 - r.top) / (vh * 0.6)));
+          k = 1 - Math.pow(1 - k, 3);
+          desk.style.setProperty('--k', k.toFixed(3));
+          cal.style.setProperty('--k', k.toFixed(3));
+        };
+        stand();
+        window.addEventListener('scroll', stand, { passive: true });
+        window.addEventListener('resize', stand);
+      }
+
+      /* Pricing: drag how many athletes you have; your plan lights up with its price per athlete. */
+      var calc = document.querySelector('.calc');
+      if (calc) {
+        var range = calc.querySelector('input'), pricing = document.getElementById('precios');
+        var prices = calc.dataset.prices.split(',').map(Number), caps = calc.dataset.caps.split(',').map(Number);
+        var lang = calc.dataset.lang || 'es';
+        var money = new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 });
+        var tpl = function (k) { var t = calc.querySelector('[data-l-' + k + ']'); return t ? t.innerHTML.trim() : ''; };
+        var MAX = 250;
+        /* The slider runs on a log scale, so 3, 20 and 60 athletes each get room. */
+        var toN = function (v) { return Math.max(1, Math.round(Math.pow(MAX, v / 100))); };
+        var toV = function (n) { return Math.log(n) / Math.log(MAX) * 100; };
+        range.min = 0; range.max = 100; range.step = 0.1; range.value = toV(12);
+        var paint = function () {
+          var n = toN(+range.value), tier = caps.length;
+          for (var k = 0; k < caps.length; k++) if (n <= caps[k]) { tier = k; break; }
+          range.style.setProperty('--v', range.value + '%');
+          range.setAttribute('aria-valuetext', n + '');
+          calc.querySelector('[data-n]').textContent = n > 200 ? '200+' : n;
+          var plan = calc.querySelector('[data-plan]'), per = calc.querySelector('[data-per]');
+          if (tier === 0) { plan.textContent = tpl('free'); per.textContent = ''; }
+          else if (tier < caps.length) {
+            plan.textContent = tpl('plan').replace('{cap}', caps[tier]).replace('{price}', money.format(prices[tier]));
+            per.textContent = tpl('per').replace('{per}', money.format(prices[tier] / n));
+          } else { plan.textContent = tpl('over'); per.textContent = ''; }
+          pricing.querySelectorAll('[data-tier]').forEach(function (el) { el.classList.toggle('sel', +el.dataset.tier === tier); });
+        };
+        range.addEventListener('input', function () { pricing.classList.add('picking'); paint(); once('calc', 'pricing_slider'); });
+        paint();
+      }
+
       var stage = document.getElementById('stage');
       if (stage) tour(stage);
 
@@ -527,6 +881,11 @@
           replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4.5V9h4.5"/></svg>'
         };
         var n = vids.length, i = 0, raf = 0;
+        /* Wide screens without reduced motion: the page scroll picks the step and each clip loops. */
+        var scrolly = !reduce && window.matchMedia('(min-width: 1024px)').matches;
+        var steps = Array.prototype.slice.call(document.querySelectorAll('.steps button'));
+        var track = document.querySelector('.tour-track');
+        if (scrolly && track) document.documentElement.classList.add('scrolly'); else scrolly = false;
         var held = reduce || saveData;
         var seen = false, done = false;
 
@@ -541,6 +900,7 @@
         function progress(k, p) {
           if (segs[k]) segs[k].style.setProperty('--p', p);
           if (chs[k]) chs[k].style.setProperty('--p', p);
+          if (steps[k]) steps[k].style.setProperty('--p', p);
         }
         function tick() {
           var v = vids[i];
@@ -570,6 +930,7 @@
           list.setAttribute('aria-live', byUser ? 'polite' : 'off');
           vids.forEach(function (v, j) { v.classList.toggle('is-on', j === i); });
           chs.forEach(function (c, j) { c.classList.toggle('is-on', j === i); });
+          steps.forEach(function (b, j) { b.classList.toggle('on', j === i); b.classList.toggle('done', j < i); });
           segs.forEach(function (s, j) {
             if (j === i) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
             progress(j, j < i ? 1 : 0);
@@ -586,6 +947,7 @@
           v.addEventListener('ended', function () {
             if (j !== i) return;
             progress(j, 1);
+            if (scrolly) { try { v.currentTime = 0; } catch (e) {} if (!held) play(); return; }
             if (j < n - 1) show(j + 1, false); else { done = true; icon(); once('end', 'tour_end'); }
           });
         });
@@ -594,8 +956,21 @@
           if (done) { show(0, true); return; }
           if (vids[i].paused) { held = false; play(); } else { held = true; vids[i].pause(); }
         });
-        segs.forEach(function (s, j) { s.addEventListener('click', function () { show(j, true); }); });
-        chs.forEach(function (c, j) { c.querySelector('.chapter-btn').addEventListener('click', function () { show(j, true); }); });
+        /* In scroll mode a tap scrolls to that step, so the page and the clip never disagree. */
+        var spot = function (k) { return track.getBoundingClientRect().top + window.scrollY + (k + 0.5) * (track.offsetHeight - window.innerHeight) / n; };
+        var go = function (k) { if (scrolly) window.scrollTo({ top: spot(k), behavior: 'smooth' }); else show(k, true); };
+        segs.forEach(function (s, j) { s.addEventListener('click', function () { go(j); }); });
+        chs.forEach(function (c, j) { c.querySelector('.chapter-btn').addEventListener('click', function () { go(j); }); });
+        steps.forEach(function (b, j) { b.addEventListener('click', function () { go(j); }); });
+        if (scrolly) {
+          var follow = function () {
+            var r = track.getBoundingClientRect(), span = track.offsetHeight - window.innerHeight;
+            var k = Math.max(0, Math.min(n - 1, Math.floor(-r.top / span * n)));
+            if (k !== i) show(k, false);
+          };
+          window.addEventListener('scroll', follow, { passive: true });
+          follow();
+        }
         stage.addEventListener('keydown', function (e) {
           if (e.key === 'ArrowRight') { show(i + 1, true); e.preventDefault(); }
           if (e.key === 'ArrowLeft') { show(i - 1, true); e.preventDefault(); }
