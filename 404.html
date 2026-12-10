@@ -9,7 +9,7 @@
        token isn't reflected here. Good enough for v1. -->
   <meta property="og:title" content="Alguien te compartió un entrenamiento en Aura" />
   <meta property="og:description" content="Ábrelo en Aura — tu coach de entrenamiento para CrossFit, HYROX e híbrido." />
-  <meta property="og:image" content="https://aura.pampaiter.com/assets/aura_icon.png" />
+  <meta property="og:image" content="https://auratrainingapp.com/assets/aura_icon.png" />
   <meta property="og:image:width" content="512" />
   <meta property="og:image:height" content="512" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -175,7 +175,7 @@
     </div>
 
     <div class="foot">
-      <a href="/">aura.pampaiter.com</a>
+      <a href="/">auratrainingapp.com</a>
     </div>
   </div>
 
@@ -288,6 +288,7 @@
         document.getElementById("t-sub").textContent = t.teamSub;
         document.getElementById("t-code-hint").textContent = t.teamCodeHint;
         document.getElementById("t-code").textContent = "aura.pampaiter.com/team/" + teamToken;
+        // Old domain on purpose: it is the one the installed apps trust.
         // The whole link, not the token: the app reads a bare token as a
         // shared workout, so only the /team/ path makes it a team invite.
         copyOnClick("t-copy", "https://aura.pampaiter.com/team/" + teamToken);
