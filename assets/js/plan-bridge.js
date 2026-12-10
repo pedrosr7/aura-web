@@ -8,6 +8,7 @@
 })(this, function (qrcode) {
   "use strict";
 
+  // Old domain on purpose: it is the one the installed apps trust to open the link.
   var SITE_LINK = "https://aura.pampaiter.com/plan";
   var APP_LINK = "aura://plan";
   var APP_STORE = "https://apps.apple.com/us/app/aura-ai-training-coach/id6773849897";

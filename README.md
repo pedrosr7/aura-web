@@ -177,11 +177,11 @@ App Store Connect / Play Console:
 
 | Purpose | URL |
 |---|---|
-| Marketing    | `https://aura.pampaiter.com` |
-| Support      | `https://aura.pampaiter.com/support` |
-| Privacy      | `https://aura.pampaiter.com/privacy` |
-| Terms / EULA | `https://aura.pampaiter.com/terms` |
-| Delete account | `https://aura.pampaiter.com/delete-account` |
+| Marketing    | `https://auratrainingapp.com` |
+| Support      | `https://auratrainingapp.com/support` |
+| Privacy      | `https://auratrainingapp.com/privacy` |
+| Terms / EULA | `https://auratrainingapp.com/terms` |
+| Delete account | `https://auratrainingapp.com/delete-account` |
 
 ## Store links (Download section + hero)
 
@@ -202,13 +202,20 @@ npx serve aura-web
 
 ## Deploy — DONE (GitHub Pages)
 
-Live at **https://aura.pampaiter.com**, served from `pedrosr7/aura-web` (this folder),
-branch `main` / root. Domain verified; the `CNAME` file points the custom domain and
-Namecheap has `CNAME  aura  pedrosr7.github.io`.
+Live at **https://auratrainingapp.com**, served from `pedrosr7/aura-web` (this folder),
+branch `main` / root. The `CNAME` file sets the custom domain. Namecheap has four `A @`
+records to GitHub Pages (`185.199.108–111.153`) and `CNAME www pedrosr7.github.io`.
 
-Remaining one-off: **enforce HTTPS** once GitHub finishes provisioning the certificate
-(after DNS fully propagates):
+## The old domain stays alive: `aura.pampaiter.com`
 
-```bash
-gh api -X PUT repos/pedrosr7/aura-web/pages -f https_enforced=true
-```
+The apps already installed only trust `aura.pampaiter.com` for their links (`/share/*`,
+`/team/*`, `/plan`), and the store listings and old shared links point there. GitHub Pages
+serves one domain per repo, so the old domain lives in its own small repo,
+`pedrosr7/aura-legacy-domain`:
+
+- it serves the same `.well-known/` files, so the links keep opening the app;
+- every other path sends the browser to the same path on `auratrainingapp.com`.
+
+Never take that repo down. When `.well-known/` changes here, copy it there too.
+Links that must open the app (`404.html` team link, `SITE_LINK` in
+`assets/js/plan-bridge.js`) keep the old domain until the apps also trust the new one.
